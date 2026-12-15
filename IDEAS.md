@@ -1,0 +1,13 @@
+# Ideas de calculadoras (por prioridad)
+- [ ] Peso ideal / condición corporal del perro
+- [ ] Cuánta comida dar a un gato (gramos al día)
+- [ ] Cuánta agua debe beber un perro / un gato
+- [ ] Peso adulto de un cachorro (estimación por edad y peso actual)
+- [ ] Calculadora de embarazo de perra (fecha probable de parto)
+- [ ] Calculadora de embarazo de gata
+- [ ] Coste del primer año de un cachorro
+- [ ] Calendario de vacunas del cachorro (orientativo, remitir al veterinario)
+- [ ] Calorías de premios y snacks (cuántos premios al día)
+- [ ] Cuánta arena de gato al mes
+- [ ] Tamaño de transportín / cama según medidas del perro
+- [ ] Edad de conejo en años humanos
