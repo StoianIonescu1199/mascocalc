@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edad de un perro en años humanos: calculadora según su tamaño</title>
+<meta name="claude:search" content="Web de calculadoras gratuitas para perros y gatos en español. Calcula la edad en años humanos, la ración diaria de pienso y el coste mensual de tener una mascota. Diseño limpio y claro, pensado para el móvil.">
+<meta name="description" content="Calcula cuántos años humanos tiene tu perro según su edad y tamaño. Olvida la regla de multiplicar por 7: te explicamos por qué no funciona.">
+<link rel="canonical" href="https://mascocalc.pages.dev/edad-perro-anos-humanos/">
+<meta property="og:title" content="Edad de un perro en años humanos: calculadora según su tamaño">
+<meta property="og:description" content="Calcula cuántos años humanos tiene tu perro según su edad y tamaño. Olvida la regla de multiplicar por 7: te explicamos por qué no funciona.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos años humanos tiene un perro de 1 año?", "acceptedAnswer": {"@type": "Answer", "text": "Aproximadamente 15 años humanos, sea cual sea su tamaño. Es la etapa de maduración más rápida."}}, {"@type": "Question", "name": "¿A qué edad se considera viejo a un perro?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del tamaño: los perros gigantes suelen ser senior hacia los 6 años, los grandes hacia los 7, los medianos hacia los 8 y los pequeños hacia los 10."}}, {"@type": "Question", "name": "¿Los perros pequeños viven más?", "acceptedAnswer": {"@type": "Answer", "text": "En general sí. Los perros pequeños suelen vivir más años que los grandes y gigantes."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">Masco<span>Calc</span> 🐾</a>
+<nav class="top"><a href="../index.html#perros">Perros</a><a href="../index.html#gatos">Gatos</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../index.html">Inicio</a> › Calculadora de edad de perro en años humanos</p>
+<h1>Calculadora de edad de perro en años humanos</h1>
+<p class="lead">Introduce la edad de tu perro y su tamaño para saber a cuántos años humanos equivale y en qué etapa de su vida está.</p>
+<section class="calc">
+<div class="row">
+  <div class="field"><label for="anos">Edad del perro (años)</label>
+    <input id="anos" type="number" min="0" max="25" step="1" value="5" inputmode="numeric"></div>
+  <div class="field"><label for="meses">Meses extra</label>
+    <input id="meses" type="number" min="0" max="11" step="1" value="0" inputmode="numeric"></div>
+</div>
+<div class="field"><label for="tam">Tamaño de adulto</label>
+  <select id="tam">
+    <option value="p">Pequeño (menos de 10 kg)</option>
+    <option value="m" selected>Mediano (10–25 kg)</option>
+    <option value="g">Grande (25–45 kg)</option>
+    <option value="x">Gigante (más de 45 kg)</option>
+  </select></div>
+<div class="result" aria-live="polite">
+  <div class="big" id="r-edad">–</div>
+  <div class="sub" id="r-etapa"></div>
+</div>
+<p class="note">Estimación basada en las tablas de equivalencia por tamaño de uso habitual en veterinaria.</p>
+</section>
+<article>
+<h2>¿Por qué no sirve multiplicar por 7?</h2>
+<p>La regla de "un año de perro son siete humanos" es un mito muy extendido. Los perros maduran muy rápido al principio: con un año ya son adultos, igual que una persona de unos 15 años. Después el envejecimiento se ralentiza, y a partir de ahí depende mucho del tamaño.</p>
+<h2>El tamaño cambia todo</h2>
+<p>Los perros grandes y gigantes envejecen más rápido que los pequeños. Un chihuahua de 10 años puede estar en plena forma, mientras que un gran danés de esa edad ya es un perro anciano.</p>
+<table>
+<tr><th>Edad del perro</th><th>Pequeño</th><th>Mediano</th><th>Grande</th><th>Gigante</th></tr>
+<tr><td>1 año</td><td>15</td><td>15</td><td>15</td><td>15</td></tr>
+<tr><td>2 años</td><td>24</td><td>24</td><td>24</td><td>24</td></tr>
+<tr><td>5 años</td><td>36</td><td>39</td><td>42</td><td>45</td></tr>
+<tr><td>8 años</td><td>48</td><td>54</td><td>60</td><td>66</td></tr>
+<tr><td>10 años</td><td>56</td><td>64</td><td>72</td><td>80</td></tr>
+<tr><td>12 años</td><td>64</td><td>74</td><td>84</td><td>94</td></tr>
+<tr><td>15 años</td><td>76</td><td>89</td><td>102</td><td>–</td></tr>
+</table>
+<h2>Cuidados según la etapa</h2>
+<ul>
+<li><strong>Cachorro:</strong> vacunas, desparasitación, socialización y pienso específico de crecimiento.</li>
+<li><strong>Adulto:</strong> una revisión veterinaria al año, ejercicio diario y controlar el peso.</li>
+<li><strong>Senior:</strong> revisiones cada 6 meses, pienso senior y atención a articulaciones, dientes y vista.</li>
+</ul>
+
+<section class="faq"><h2>Preguntas frecuentes</h2><h3>¿Cuántos años humanos tiene un perro de 1 año?</h3><p>Aproximadamente 15 años humanos, sea cual sea su tamaño. Es la etapa de maduración más rápida.</p><h3>¿A qué edad se considera viejo a un perro?</h3><p>Depende del tamaño: los perros gigantes suelen ser senior hacia los 6 años, los grandes hacia los 7, los medianos hacia los 8 y los pequeños hacia los 10.</p><h3>¿Los perros pequeños viven más?</h3><p>En general sí. Los perros pequeños suelen vivir más años que los grandes y gigantes.</p></section>
+</article>
+<section class="related"><h2>Otras calculadoras</h2><ul><li><a href="../cuanto-cuesta-mantener-perro/index.html">¿Cuánto cuesta mantener un perro?</a></li><li><a href="../cuanto-pienso-dar-perro/index.html">Calculadora de cuánto pienso dar a tu perro</a></li></ul></section>
+<script>
+const inc={p:4,m:5,g:6,x:7};
+function humanos(y,t){
+  if(y<=0) return 0;
+  if(y<=1) return 15*y;
+  if(y<=2) return 15+9*(y-1);
+  return 24+inc[t]*(y-2);
+}
+function etapa(y,t){
+  const sen={p:10,m:8,g:7,x:6}[t];
+  if(y<1) return 'Cachorro';
+  if(y<3) return 'Adulto joven';
+  if(y<sen) return 'Adulto';
+  return 'Senior: conviene hacer revisiones veterinarias más a menudo';
+}
+function calc(){
+  const y=(+document.getElementById('anos').value||0)+(+document.getElementById('meses').value||0)/12;
+  const t=document.getElementById('tam').value;
+  const h=Math.round(humanos(y,t));
+  document.getElementById('r-edad').textContent=h+' años humanos';
+  document.getElementById('r-etapa').textContent='Etapa: '+etapa(y,t);
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
+</script>
+</main>
+<footer class="site"><div class="wrap">
+<p>MascoCalc · Calculadoras gratuitas para el cuidado de perros y gatos.</p>
+<p>Los resultados son orientativos y no sustituyen el consejo de tu veterinario.</p>
+<p><a href="../aviso-legal/index.html">Aviso legal y privacidad</a></p>
+</div></footer>
+</body>
+</html>

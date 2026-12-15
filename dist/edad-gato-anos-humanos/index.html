@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edad de un gato en años humanos: calculadora y tabla</title>
+<meta name="claude:search" content="Web de calculadoras gratuitas para perros y gatos en español. Calcula la edad en años humanos, la ración diaria de pienso y el coste mensual de tener una mascota. Diseño limpio y claro, pensado para el móvil.">
+<meta name="description" content="¿Cuántos años humanos tiene tu gato? Calcúlalo al momento y descubre en qué etapa de su vida está y qué cuidados necesita.">
+<link rel="canonical" href="https://mascocalc.pages.dev/edad-gato-anos-humanos/">
+<meta property="og:title" content="Edad de un gato en años humanos: calculadora y tabla">
+<meta property="og:description" content="¿Cuántos años humanos tiene tu gato? Calcúlalo al momento y descubre en qué etapa de su vida está y qué cuidados necesita.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos años humanos tiene un gato de 1 año?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 15 años humanos. El primer año es cuando más rápido maduran."}}, {"@type": "Question", "name": "¿Cuánto vive un gato?", "acceptedAnswer": {"@type": "Answer", "text": "Un gato de interior bien cuidado suele vivir entre 12 y 18 años, y algunos superan los 20."}}, {"@type": "Question", "name": "¿A qué edad es senior un gato?", "acceptedAnswer": {"@type": "Answer", "text": "Se suele considerar senior a partir de los 11 años, y geriátrico a partir de los 15."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">Masco<span>Calc</span> 🐾</a>
+<nav class="top"><a href="../index.html#perros">Perros</a><a href="../index.html#gatos">Gatos</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../index.html">Inicio</a> › Calculadora de edad de gato en años humanos</p>
+<h1>Calculadora de edad de gato en años humanos</h1>
+<p class="lead">Introduce la edad de tu gato y descubre a cuántos años humanos equivale y qué cuidados necesita en su etapa actual.</p>
+<section class="calc">
+<div class="row">
+  <div class="field"><label for="anos">Edad del gato (años)</label>
+    <input id="anos" type="number" min="0" max="30" step="1" value="4" inputmode="numeric"></div>
+  <div class="field"><label for="meses">Meses extra</label>
+    <input id="meses" type="number" min="0" max="11" step="1" value="0" inputmode="numeric"></div>
+</div>
+<div class="result" aria-live="polite">
+  <div class="big" id="r-edad">–</div>
+  <div class="sub" id="r-etapa"></div>
+</div>
+<p class="note">Estimación basada en la tabla de equivalencias de edad felina de uso habitual en veterinaria.</p>
+</section>
+<article>
+<h2>Cómo se calcula la edad de un gato</h2>
+<p>Los gatos crecen muy deprisa: con un año equivalen a una persona de unos 15 años y con dos años a unos 24. A partir de ahí, cada año de gato suma aproximadamente cuatro años humanos.</p>
+<table>
+<tr><th>Edad del gato</th><th>Años humanos</th><th>Etapa</th></tr>
+<tr><td>6 meses</td><td>≈ 8</td><td>Gatito</td></tr>
+<tr><td>1 año</td><td>15</td><td>Junior</td></tr>
+<tr><td>2 años</td><td>24</td><td>Junior</td></tr>
+<tr><td>5 años</td><td>36</td><td>Adulto</td></tr>
+<tr><td>8 años</td><td>48</td><td>Maduro</td></tr>
+<tr><td>12 años</td><td>64</td><td>Senior</td></tr>
+<tr><td>15 años</td><td>76</td><td>Geriátrico</td></tr>
+<tr><td>18 años</td><td>88</td><td>Geriátrico</td></tr>
+</table>
+<h2>Cuidados según la edad</h2>
+<ul>
+<li><strong>Gatito y junior:</strong> vacunas, desparasitación, esterilización y mucho juego.</li>
+<li><strong>Adulto:</strong> revisión anual, control del peso y agua siempre fresca (las fuentes ayudan a que beban más).</li>
+<li><strong>Senior y geriátrico:</strong> revisiones cada 6 meses, vigilar riñones, dientes y movilidad.</li>
+</ul>
+
+<section class="faq"><h2>Preguntas frecuentes</h2><h3>¿Cuántos años humanos tiene un gato de 1 año?</h3><p>Unos 15 años humanos. El primer año es cuando más rápido maduran.</p><h3>¿Cuánto vive un gato?</h3><p>Un gato de interior bien cuidado suele vivir entre 12 y 18 años, y algunos superan los 20.</p><h3>¿A qué edad es senior un gato?</h3><p>Se suele considerar senior a partir de los 11 años, y geriátrico a partir de los 15.</p></section>
+</article>
+<section class="related"><h2>Otras calculadoras</h2><ul><li><a href="../cuanto-cuesta-mantener-gato/index.html">¿Cuánto cuesta mantener un gato?</a></li></ul></section>
+<script>
+function humanos(y){
+  if(y<=0) return 0;
+  if(y<=1) return 15*y;
+  if(y<=2) return 15+9*(y-1);
+  return 24+4*(y-2);
+}
+function etapa(y){
+  if(y<0.5) return 'Gatito';
+  if(y<3) return 'Junior';
+  if(y<7) return 'Adulto en plenitud';
+  if(y<11) return 'Maduro';
+  if(y<15) return 'Senior: revisiones veterinarias cada 6 meses';
+  return 'Geriátrico: necesita cuidados y revisiones frecuentes';
+}
+function calc(){
+  const y=(+document.getElementById('anos').value||0)+(+document.getElementById('meses').value||0)/12;
+  document.getElementById('r-edad').textContent=Math.round(humanos(y))+' años humanos';
+  document.getElementById('r-etapa').textContent='Etapa: '+etapa(y);
+}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));calc();
+</script>
+</main>
+<footer class="site"><div class="wrap">
+<p>MascoCalc · Calculadoras gratuitas para el cuidado de perros y gatos.</p>
+<p>Los resultados son orientativos y no sustituyen el consejo de tu veterinario.</p>
+<p><a href="../aviso-legal/index.html">Aviso legal y privacidad</a></p>
+</div></footer>
+</body>
+</html>
