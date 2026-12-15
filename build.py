@@ -131,6 +131,9 @@ def main():
         shutil.rmtree(DIST)
     DIST.mkdir()
     shutil.copy(ROOT / "src" / "styles.css", DIST / "styles.css")
+    for f in (ROOT / "static").glob("*"):  # archivos sueltos: verificación de Google, etc.
+        if f.is_file() and not f.name.startswith("."):
+            shutil.copy(f, DIST / f.name)
     pages = load_pages()
     for p in pages:
         build_page(p, pages)

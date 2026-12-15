@@ -8,6 +8,7 @@ https://mascocalc.hola-mimopetshop.workers.dev
 - Cada calculadora es un archivo `pages/<nombre>.py` con un dict `PAGE` (ver los existentes como plantilla).
 - `python3 build.py` genera `dist/` (páginas, índice, sitemap, robots). `dist/` SE SUBE al repo (Cloudflare no compila).
 - La URL base está en `site.json`.
+- `static/` se copia tal cual a la raíz de `dist/` (ahí va el archivo de verificación de Google: NO borrarlo).
 
 ## Reglas de calidad (Google penaliza el contenido en masa de poco valor)
 - Pocas páginas y buenas: 1–2 calculadoras nuevas por ejecución como máximo.
