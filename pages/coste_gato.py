@@ -58,7 +58,7 @@ fill(true);
 <h3>Arena</h3>
 <p>Es un gasto fijo que muchos olvidan. Las arenas aglomerantes o de sílice duran más que las básicas, así que a veces salen más baratas al mes aunque el paquete cueste más.</p>
 <h3>Veterinario</h3>
-<p>Revisión anual y vacunas. El primer año suma además la esterilización, el microchip y las vacunas de gatito. A partir de los 11 años conviene hacer revisiones cada 6 meses (consulta nuestra <a href="../edad-gato-anos-humanos/index.html">calculadora de edad de gato</a>).</p>
+<p>Revisión anual y vacunas. El primer año suma además la esterilización, el microchip y las vacunas de gatito. A partir de los 11 años conviene hacer revisiones cada 6 meses (consulta nuestra <a href="/edad-gato-anos-humanos/">calculadora de edad de gato</a>).</p>
 <h3>Accesorios</h3>
 <p>Rascador, cama, transportín, comederos y juguetes. Un buen rascador protege tus muebles y dura años.</p>
 """,

@@ -76,7 +76,7 @@ document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',
 <li><strong>Le sobra comida:</strong> no se le notan las costillas al tocarle o no tiene "cintura" vista desde arriba.</li>
 <li><strong>Le falta comida:</strong> se le marcan mucho las costillas y la cadera, o está siempre buscando comida.</li>
 </ul>
-<p>Pésalo cada mes. Si sube o baja de peso sin querer, ajusta la ración un 10 % y vuelve a comprobar.</p>
+<p>Pésalo cada mes. Si sube o baja de peso sin querer, ajusta la ración un 10 % y vuelve a comprobar. Si no sabes cuál es su peso ideal, calcúlalo con la <a href="/peso-ideal-perro/">calculadora de peso ideal del perro</a>.</p>
 """,
     "faq": [
         ("¿Cuántas veces al día debe comer un perro?", "Los cachorros, de 3 a 4 veces al día. Los adultos suelen estar bien con 2 tomas, que ayudan a que no pasen tanta hambre."),

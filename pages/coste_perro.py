@@ -64,7 +64,7 @@ fill();
     "article": """
 <h2>Los gastos de tener un perro, uno por uno</h2>
 <h3>Comida</h3>
-<p>Suele ser el gasto más alto y depende sobre todo del tamaño y de la calidad del pienso. Un perro grande puede comer tres o cuatro veces más que uno pequeño. Para saber cuánto pienso necesita el tuyo, usa nuestra <a href="../cuanto-pienso-dar-perro/index.html">calculadora de ración de pienso</a>.</p>
+<p>Suele ser el gasto más alto y depende sobre todo del tamaño y de la calidad del pienso. Un perro grande puede comer tres o cuatro veces más que uno pequeño. Para saber cuánto pienso necesita el tuyo, usa nuestra <a href="/cuanto-pienso-dar-perro/">calculadora de ración de pienso</a>.</p>
 <h3>Veterinario y vacunas</h3>
 <p>Incluye la revisión anual, las vacunas obligatorias y recomendadas y algún imprevisto menor. El primer año es más caro por las vacunas de cachorro, el microchip y, si se hace, la esterilización.</p>
 <h3>Antiparasitarios</h3>

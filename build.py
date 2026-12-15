@@ -19,8 +19,9 @@ def load_pages():
 
 
 def layout(*, title, desc, body, depth, canonical, schema=None):
-    up = "../" * depth
-    sch = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' if schema else ""
+    up = "/"
+    schemas = schema if isinstance(schema, list) else ([schema] if schema else [])
+    sch = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in schemas)
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -33,14 +34,17 @@ def layout(*, title, desc, body, depth, canonical, schema=None):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{canonical}">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="MascoCalc">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
 <link rel="stylesheet" href="{up}styles.css">
 {sch}
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="logo" href="{up}index.html">Masco<span>Calc</span> 🐾</a>
-<nav class="top"><a href="{up}index.html#perros">Perros</a><a href="{up}index.html#gatos">Gatos</a></nav>
+<a class="logo" href="/">Masco<span>Calc</span> 🐾</a>
+<nav class="top"><a href="/#perros">Perros</a><a href="/#gatos">Gatos</a></nav>
 </div></header>
 <main class="wrap">
 {body}
@@ -48,7 +52,7 @@ def layout(*, title, desc, body, depth, canonical, schema=None):
 <footer class="site"><div class="wrap">
 <p>MascoCalc · Calculadoras gratuitas para el cuidado de perros y gatos.</p>
 <p>Los resultados son orientativos y no sustituyen el consejo de tu veterinario.</p>
-<p><a href="{up}aviso-legal/index.html">Aviso legal y privacidad</a></p>
+<p><a href="/aviso-legal/">Aviso legal y privacidad</a></p>
 </div></footer>
 </body>
 </html>"""
@@ -62,10 +66,11 @@ def faq_schema(faqs):
 
 def build_page(p, all_pages):
     base = CONF["base_url"].rstrip("/")
-    related = [o for o in all_pages if o["slug"] != p["slug"] and o["animal"] == p["animal"]][:4]
-    rel = "".join(f'<li><a href="../{o["slug"]}/index.html">{o["h1"]}</a></li>' for o in related)
+    related = ([o for o in all_pages if o["slug"] != p["slug"] and o["animal"] == p["animal"]]
+               + [o for o in all_pages if o["animal"] != p["animal"]])[:5]
+    rel = "".join(f'<li><a href="/{o["slug"]}/">{o["h1"]}</a></li>' for o in related)
     faqs = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in p.get("faq", []))
-    body = f"""<p class="crumbs"><a href="../index.html">Inicio</a> › {p['h1']}</p>
+    body = f"""<p class="crumbs"><a href="/">Inicio</a> › {p['h1']}</p>
 <h1>{p['h1']}</h1>
 <p class="lead">{p['lead']}</p>
 <section class="calc">{p['calc']}</section>
@@ -76,7 +81,15 @@ def build_page(p, all_pages):
 <script>{p['js']}</script>"""
     html = layout(title=p["title"], desc=p["desc"], body=body, depth=1,
                   canonical=f"{base}/{p['slug']}/",
-                  schema=faq_schema(p["faq"]) if p.get("faq") else None)
+                  schema=[s for s in [
+                      {"@context": "https://schema.org", "@type": "WebApplication", "name": p["h1"],
+                       "url": f"{base}/{p['slug']}/", "applicationCategory": "UtilitiesApplication",
+                       "operatingSystem": "Cualquiera", "inLanguage": "es",
+                       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}},
+                      {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                          {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"{base}/"},
+                          {"@type": "ListItem", "position": 2, "name": p["h1"], "item": f"{base}/{p['slug']}/"}]},
+                      faq_schema(p["faq"]) if p.get("faq") else None] if s])
     out = DIST / p["slug"]
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(html)
@@ -86,7 +99,7 @@ def build_index(pages):
     base = CONF["base_url"].rstrip("/")
     def cards(animal):
         return "".join(
-            f'<a class="card" href="{p["slug"]}/index.html"><div class="ico">{p["icon"]}</div>'
+            f'<a class="card" href="/{p["slug"]}/"><div class="ico">{p["icon"]}</div>'
             f'<strong>{p["h1"]}</strong> <small>{p["card"]}</small></a>'
             for p in pages if p["animal"] == animal)
     body = f"""<section class="hero">
@@ -97,8 +110,10 @@ def build_index(pages):
 <h2 id="gatos">🐱 Gatos</h2><div class="grid">{cards('gato')}</div>"""
     html = layout(title="MascoCalc · Calculadoras gratis para perros y gatos",
                   desc="Calcula la edad de tu perro o gato en años humanos, cuánto pienso darle y cuánto cuesta mantenerlo al mes. Gratis y sin registro.",
-                  body=body, depth=0, canonical=f"{base}/")
-    (DIST / "index.html").write_text(html.replace('href="../', 'href="'))
+                  body=body, depth=0, canonical=f"{base}/",
+                  schema={"@context": "https://schema.org", "@type": "WebSite", "name": "MascoCalc",
+                          "url": f"{base}/", "inLanguage": "es"})
+    (DIST / "index.html").write_text(html)
 
 
 def build_legal():
@@ -114,6 +129,15 @@ def build_legal():
                   body=body, depth=1, canonical=CONF["base_url"].rstrip("/") + "/aviso-legal/")
     (DIST / "aviso-legal").mkdir(parents=True, exist_ok=True)
     (DIST / "aviso-legal" / "index.html").write_text(html)
+
+
+def build_404():
+    body = """<h1>Página no encontrada</h1>
+<p class="lead">La página que buscas no existe o ha cambiado de dirección.</p>
+<p><a href="/">Ver todas las calculadoras para perros y gatos</a></p>"""
+    html = layout(title="Página no encontrada · MascoCalc", desc="Página no encontrada.", body=body, depth=0,
+                  canonical=CONF["base_url"].rstrip("/") + "/")
+    (DIST / "404.html").write_text(html.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"'))
 
 
 def build_seo(pages):
@@ -139,6 +163,7 @@ def main():
         build_page(p, pages)
     build_index(pages)
     build_legal()
+    build_404()
     build_seo(pages)
     print(f"OK: {len(pages)} calculadoras -> {DIST}")
 
