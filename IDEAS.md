@@ -1,7 +1,7 @@
 # Ideas de calculadoras (por prioridad)
 - [x] Peso ideal / condición corporal del perro
 - [x] Cuánta comida dar a un gato (gramos al día)
-- [ ] Cuánta agua debe beber un perro / un gato
+- [x] Cuánta agua debe beber un perro / un gato
 - [ ] Peso adulto de un cachorro (estimación por edad y peso actual)
 - [x] Calculadora de embarazo de perra (fecha probable de parto)
 - [x] Calculadora de embarazo de gata
@@ -11,5 +11,7 @@
 - [ ] Cuánta arena de gato al mes
 - [ ] Tamaño de transportín / cama según medidas del perro
 - [ ] Edad de conejo en años humanos
-- [ ] Peso ideal del gato (condición corporal)
+- [x] Peso ideal del gato (condición corporal)
 - [ ] Cuántos paseos / ejercicio necesita un perro según raza y edad
+- [ ] Calorías de comida casera / BARF para perros (ración en gramos de carne, verdura…) — solo con fuentes veterinarias fiables
+- [ ] Cuántas cajas de arena necesito (regla n.º de gatos + 1) y dónde ponerlas

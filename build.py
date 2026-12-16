@@ -101,7 +101,7 @@ def build_index(pages):
         return "".join(
             f'<a class="card" href="/{p["slug"]}/"><div class="ico">{p["icon"]}</div>'
             f'<strong>{p["h1"]}</strong> <small>{p["card"]}</small></a>'
-            for p in pages if p["animal"] == animal)
+            for p in pages if p["animal"] in (animal, "ambos"))
     body = f"""<section class="hero">
 <h1>Calculadoras para perros y gatos</h1>
 <p class="lead">Herramientas gratuitas y sencillas para cuidar mejor a tu mascota: su edad en años humanos, cuánto debe comer y cuánto cuesta tenerla. Cada semana añadimos calculadoras nuevas.</p>
