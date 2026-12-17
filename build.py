@@ -133,6 +133,7 @@ def build_legal():
 <p>Los resultados de las calculadoras son estimaciones orientativas basadas en fórmulas de uso habitual en veterinaria y en precios medios aproximados. No sustituyen el diagnóstico ni el consejo de un veterinario.</p>
 <h2>Datos personales</h2>
 <p>Las calculadoras funcionan en tu navegador: los datos que introduces no se envían ni se guardan en ningún servidor.</p>
+<p>Para saber cuántas visitas recibe la web usamos Cloudflare Web Analytics, que recoge estadísticas anónimas y agregadas, sin cookies y sin seguir a visitantes individuales.</p>
 <h2>Enlaces</h2>
 <p>Algunas páginas pueden incluir enlaces a tiendas. Si compras a través de ellos, podemos recibir una comisión sin coste adicional para ti.</p>"""
     html = layout(title="Aviso legal y privacidad · MascoCalc", desc="Aviso legal y política de privacidad de MascoCalc.",
