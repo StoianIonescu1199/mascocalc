@@ -1,4 +1,5 @@
 {
   "name": "MascoCalc",
-  "base_url": "https://mascocalc.hola-mimopetshop.workers.dev"
+  "base_url": "https://mascocalc.hola-mimopetshop.workers.dev",
+  "cf_analytics_token": ""
 }

@@ -18,6 +18,15 @@ def load_pages():
     return sorted(pages, key=lambda p: p.get("order", 99))
 
 
+def analytics():
+    """Cloudflare Web Analytics (sin cookies). Se activa poniendo el token en site.json."""
+    tok = CONF.get("cf_analytics_token", "").strip()
+    if not tok:
+        return ""
+    return (f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+            f'data-cf-beacon=\'{{"token": "{tok}"}}\'></script>')
+
+
 def layout(*, title, desc, body, depth, canonical, schema=None):
     up = "/"
     schemas = schema if isinstance(schema, list) else ([schema] if schema else [])
@@ -54,6 +63,7 @@ def layout(*, title, desc, body, depth, canonical, schema=None):
 <p>Los resultados son orientativos y no sustituyen el consejo de tu veterinario.</p>
 <p><a href="/aviso-legal/">Aviso legal y privacidad</a></p>
 </div></footer>
+{analytics()}
 </body>
 </html>"""
 
