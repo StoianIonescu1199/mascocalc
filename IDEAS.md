@@ -2,12 +2,12 @@
 - [x] Peso ideal / condición corporal del perro
 - [x] Cuánta comida dar a un gato (gramos al día)
 - [x] Cuánta agua debe beber un perro / un gato
-- [ ] Peso adulto de un cachorro (estimación por edad y peso actual)
+- [x] Peso adulto de un cachorro (estimación por edad y peso actual)
 - [x] Calculadora de embarazo de perra (fecha probable de parto)
 - [x] Calculadora de embarazo de gata
 - [ ] Coste del primer año de un cachorro
 - [ ] Calendario de vacunas del cachorro (orientativo, remitir al veterinario)
-- [ ] Calorías de premios y snacks (cuántos premios al día)
+- [x] Calorías de premios y snacks (cuántos premios al día)
 - [ ] Cuánta arena de gato al mes
 - [ ] Tamaño de transportín / cama según medidas del perro
 - [ ] Edad de conejo en años humanos
@@ -15,3 +15,5 @@
 - [ ] Cuántos paseos / ejercicio necesita un perro según raza y edad
 - [ ] Calorías de comida casera / BARF para perros (ración en gramos de carne, verdura…) — solo con fuentes veterinarias fiables
 - [ ] Cuántas cajas de arena necesito (regla n.º de gatos + 1) y dónde ponerlas
+- [ ] Calendario de crecimiento del cachorro: tabla de pesos esperados semana a semana (a partir de la curva de peso-adulto-cachorro)
+- [ ] Cuánta comida dar a un cachorro según edad y peso adulto estimado (enlazar con peso-adulto-cachorro)
