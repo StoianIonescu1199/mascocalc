@@ -17,3 +17,4 @@
 - [ ] Cuántas cajas de arena necesito (regla n.º de gatos + 1) y dónde ponerlas
 - [ ] Calendario de crecimiento del cachorro: tabla de pesos esperados semana a semana (a partir de la curva de peso-adulto-cachorro)
 - [ ] Cuánta comida dar a un cachorro según edad y peso adulto estimado (enlazar con peso-adulto-cachorro)
+- [ ] Peso ideal del gato por raza (como el selector de razas de peso-ideal-perro)

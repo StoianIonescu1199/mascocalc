@@ -64,6 +64,7 @@ def layout(*, title, desc, body, depth, canonical, schema=None):
 <p><a href="/aviso-legal/">Aviso legal y privacidad</a></p>
 </div></footer>
 {analytics()}
+<script defer src="/bg3d.js"></script>
 </body>
 </html>"""
 
