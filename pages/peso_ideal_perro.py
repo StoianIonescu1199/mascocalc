@@ -1,3 +1,7 @@
+import pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "src"))
+import razas_js
+
 PAGE = {
     "order": 3,
     "slug": "peso-ideal-perro",
@@ -40,74 +44,10 @@ PAGE = {
   <div class="big" id="r-raza" style="font-size:clamp(24px,5vw,32px)"></div>
   <div class="sub" id="r-raza-sub"></div>
 </div>
-<p class="note">Los pesos por raza son los rangos de los estándares oficiales recopilados por el American Kennel Club (AKC); en los cruces mostramos una referencia intermedia entre las dos razas. Estimación basada en la escala de condición corporal de 9 puntos usada en veterinaria, en la que cada punto por encima del ideal equivale aproximadamente a un 10 % más de peso. Para un plan de adelgazamiento, consulta con tu veterinario.</p>
+<p class="note">Los pesos por raza son los rangos de los estándares oficiales: los recopilados por el American Kennel Club (AKC) para más de 280 razas y, en las razas españolas que no recoge, los estándares de la FCI y de la Real Sociedad Canina de España. Algunas razas (como el galgo español) no tienen peso en su estándar, solo altura. En los cruces mostramos una referencia intermedia entre las dos razas. Estimación basada en la escala de condición corporal de 9 puntos usada en veterinaria, en la que cada punto por encima del ideal equivale aproximadamente a un 10 % más de peso. Para un plan de adelgazamiento, consulta con tu veterinario.</p>
 """,
     "js": r"""
-// Peso de raza según el estándar (AKC), en libras: [mín, máx] o [mín, máx, mínHembra, máxHembra] si el estándar distingue sexos; mín 0 = "hasta máx"
-const RAZAS={"Akita":[70,130],"American Staffordshire terrier":[40,70],"Beagle":[20,30],"Bichón frisé":[12,18],"Bichón habanero":[7,13],"Bichón maltés":[0,7],"Border collie":[30,55],"Bóxer":[65,80,50,65],"Bretón (Brittany)":[30,40],"Bulldog francés":[0,28],"Bulldog inglés":[40,50],"Boyero de Berna":[70,115],"Caniche estándar":[60,70,40,50],"Caniche miniatura":[10,15],"Caniche toy":[4,6],"Carlino (pug)":[14,18],"Cavalier King Charles":[13,18],"Chihuahua":[0,6],"Cocker spaniel inglés":[26,34],"Corgi pembroke":[28,30],"Dálmata":[45,70],"Dóberman":[60,100],"Galgo inglés (greyhound)":[60,70],"Galgo italiano":[7,14],"Golden retriever":[55,75],"Gran danés":[110,175],"Husky siberiano":[35,60],"Jack Russell (Russell terrier)":[9,15],"Labrador retriever":[55,80],"Lhasa apso":[12,18],"Mastín español":[140,200],"Pastor alemán":[50,90],"Pastor australiano":[40,65],"Pastor belga malinois":[40,80],"Pomerania":[3,7],"Rottweiler":[80,135],"Samoyedo":[35,65],"San Bernardo":[120,180],"Schnauzer gigante":[75,95,55,80],"Schnauzer mediano":[30,50],"Schnauzer miniatura":[11,20],"Setter inglés":[45,80],"Setter irlandés":[60,70],"Shiba inu":[17,23],"Shih tzu":[9,16],"Springer spaniel inglés":[40,50],"Staffordshire bull terrier":[24,38],"Teckel (dachshund)":[11,32],"Weimaraner":[55,90],"West Highland white terrier":[15,20],"Whippet":[25,40],"Yorkshire terrier":[0,7]};
-const LB=0.4536;
-(function(){const o=Object.keys(RAZAS).sort((a,b)=>a.localeCompare(b,'es')).map(r=>'<option>'+r+'</option>').join('');
-  document.getElementById('raza').innerHTML='<option value="">— Sin indicar / mestizo —</option>'+o;
-  document.getElementById('raza2').innerHTML='<option value="">— Raza pura (sin cruce) —</option>'+o;})();
-// Buscador para los desplegables de raza (filtra sin tener en cuenta tildes ni mayúsculas)
-function buscador(sel,ph){
-  const box=document.createElement('div');box.className='buscar-box';
-  const inp=document.createElement('input');inp.type='search';inp.placeholder=ph;inp.className='buscar';inp.setAttribute('aria-label',ph);inp.autocomplete='off';
-  const no=document.createElement('div');no.className='hint buscar-no';no.textContent='No hay ninguna raza con ese nombre.';no.hidden=true;
-  box.appendChild(inp);box.appendChild(no);sel.parentNode.insertBefore(box,sel);
-  const orig=sel.innerHTML,norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-  inp.addEventListener('input',()=>{
-    const q=norm(inp.value.trim()),prev=sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].text:'';
-    sel.innerHTML=orig;
-    if(q){
-      [...sel.querySelectorAll('option')].forEach(o=>{if(o.value&&!norm(o.text).includes(q))o.remove();});
-      sel.querySelectorAll('optgroup').forEach(g=>{if(!g.children.length)g.remove();});
-      const first=[...sel.options].find(o=>o.value);
-      if(first)first.selected=true;else sel.selectedIndex=0;
-      no.hidden=!!first;
-    } else {const o=[...sel.options].find(o=>o.text===prev);if(o)o.selected=true;no.hidden=true;}
-    calc();
-  });
-}
-buscador(document.getElementById('raza'),'🔍 Buscar raza…');buscador(document.getElementById('raza2'),'🔍 Buscar raza del cruce…');
-function rango(r){const v=RAZAS[r],h=!+document.getElementById('sexo').value&&v.length>2;const a=h?v[2]:v[0],b=h?v[3]:v[1];return [a*LB,b*LB,a===0,v.length>2];}
-function calcRaza(ideal){
-  const f=v=>v.toFixed(1).replace('.',',');
-  const r1=document.getElementById('raza').value,r2=document.getElementById('raza2').value;
-  const box=document.getElementById('r-raza-box');
-  const a=r1||r2,b=r1&&r2&&r1!==r2?r2:'';
-  if(!a){box.style.display='none';return;}
-  box.style.display='block';
-  let lo,hi,txt,t;
-  if(!b){const x=rango(a);lo=x[0];hi=x[1];
-    t='Peso de un '+a+' adulto ('+(+document.getElementById('sexo').value?'macho':'hembra')+') según su estándar';
-    txt=x[2]?'hasta '+f(hi)+' kg':f(lo)+' – '+f(hi)+' kg';
-    if(x[2])lo=0;
-  } else {const x=rango(a),y=rango(b);
-    t='Cruce de '+a+' y '+b+' ('+(+document.getElementById('sexo').value?'macho':'hembra')+'): referencia orientativa';
-    hi=(x[1]+y[1])/2;
-    let rangoTxt;
-    if(x[2]&&y[2]){lo=0;txt='hasta ≈ '+f(hi)+' kg';rangoTxt='no suele pasar de '+f(Math.max(x[1],y[1]))+' kg';}
-    else{
-      // en las razas con "hasta X kg" usamos X como referencia para la media
-      lo=Math.min(((x[2]?x[1]:x[0])+(y[2]?y[1]:y[0]))/2,hi);
-      txt='≈ '+f(lo)+' – '+f(hi)+' kg';
-      const mx=Math.max(x[1],y[1]);
-      rangoTxt=(x[2]||y[2])?'puede ir desde menos de '+f(x[2]?x[1]:y[1])+' kg hasta '+f(mx)+' kg':'puede estar en cualquier punto entre '+f(Math.min(x[0],y[0]))+' y '+f(mx)+' kg';
-    }
-    document.getElementById('r-raza-sub').textContent='Es la media entre las dos razas. Un cruce puede salir más parecido a uno de los padres: su peso adulto '+rangoTxt+'.';
-  }
-  document.getElementById('r-raza-t').textContent=t;
-  document.getElementById('r-raza').textContent=txt;
-  if(!b){
-    let s;
-    if(ideal>=lo*0.9&&ideal<=hi*1.1)s='El peso ideal calculado ('+f(ideal)+' kg) encaja con lo habitual en su raza.';
-    else if(ideal<lo)s='El peso ideal calculado ('+f(ideal)+' kg) queda por debajo de lo habitual en su raza. Puede ser un ejemplar pequeño: lo que manda es su condición corporal, no la tabla.';
-    else s='El peso ideal calculado ('+f(ideal)+' kg) queda por encima de lo habitual en su raza. Puede ser un ejemplar grande o un cruce: revisa bien su condición corporal y consulta con tu veterinario.';
-    if(!rango(a)[3]&&!rango(a)[2])s+=' El estándar de esta raza da el mismo rango para los dos sexos: los machos suelen estar en la parte alta y las hembras en la baja.';
-    document.getElementById('r-raza-sub').textContent=s;
-  }
-}
+""" + razas_js.js("perro") + r"""
 function calc(){
   const kg=+document.getElementById('peso').value||0;
   const cc=+document.getElementById('cc').value;
@@ -144,13 +84,13 @@ document.querySelectorAll('input,select').forEach(e=>{e.addEventListener('input'
 <tr><td>8-9</td><td>Obesidad</td><td>≈ 30-40 % más</td></tr>
 </table>
 <h2>Peso orientativo según la raza</h2>
-<p>Cada raza tiene en su estándar oficial un rango de peso de referencia. Es útil para hacerse una idea, pero tiene límites: dentro de una misma raza hay perros de huesos más finos y más fuertes, los machos suelen pesar más que las hembras y muchos perros de familia no son ejemplares "de exposición". Por eso la calculadora usa primero la condición corporal y el peso de raza solo como comparación.</p>
+<p>La mayoría de razas tienen en su estándar oficial un rango de peso de referencia. En la calculadora encontrarás más de 300 razas, incluidas las españolas (podenco andaluz, ratonero bodeguero, alano, perro de agua, carea leonés…); usa el buscador para encontrar la tuya. Algunas razas, como el galgo español o el podenco ibicenco en el estándar de la FCI, solo fijan la altura. Es útil para hacerse una idea, pero tiene límites: dentro de una misma raza hay perros de huesos más finos y más fuertes, los machos suelen pesar más que las hembras y muchos perros de familia no son ejemplares "de exposición". Por eso la calculadora usa primero la condición corporal y el peso de raza solo como comparación.</p>
 <table>
 <tr><th>Raza</th><th>Peso adulto según estándar</th></tr>
 <tr><td>Chihuahua</td><td>hasta 2,7 kg</td></tr>
 <tr><td>Yorkshire terrier</td><td>hasta 3,2 kg</td></tr>
 <tr><td>Schnauzer miniatura</td><td>5 – 9 kg</td></tr>
-<tr><td>Beagle</td><td>9 – 13,6 kg</td></tr>
+<tr><td>Beagle</td><td>hasta 13,6 kg</td></tr>
 <tr><td>Bulldog francés</td><td>hasta 12,7 kg</td></tr>
 <tr><td>Border collie</td><td>13,6 – 25 kg</td></tr>
 <tr><td>Labrador retriever</td><td>25 – 36 kg</td></tr>

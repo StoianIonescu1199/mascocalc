@@ -1,3 +1,7 @@
+import pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "src"))
+import razas_js
+
 PAGE = {
     "order": 14,
     "slug": "peso-ideal-gato",
@@ -26,13 +30,9 @@ PAGE = {
 <div class="field"><label for="sexo">Sexo</label>
   <select id="sexo"><option value="1">Macho</option><option value="0">Hembra</option></select></div>
 <div class="field"><label for="raza">Raza o complexión (opcional)</label>
-  <select id="raza"><option value="">— Sin indicar —</option>
-    <optgroup label="Razas"><option value="mligero">Siamés u oriental</option><option value="grande">Bosque de Noruega</option><option value="grande">Siberiano</option><option value="gigante">Maine Coon</option></optgroup>
-    <optgroup label="Otra raza o gato común, según su complexión"><option value="mligero">Complexión muy fina y estilizada</option><option value="ligero">Complexión fina</option><option value="medio">Complexión media</option><option value="grande">Complexión grande y robusta</option><option value="gigante">Complexión muy grande</option></optgroup></select></div>
+  <select id="raza"></select></div>
 <div class="field"><label for="raza2">Cruce con… (opcional)</label>
-  <select id="raza2"><option value="">— Sin cruce —</option>
-    <optgroup label="Razas"><option value="mligero">Siamés u oriental</option><option value="grande">Bosque de Noruega</option><option value="grande">Siberiano</option><option value="gigante">Maine Coon</option></optgroup>
-    <optgroup label="Otra raza o gato común, según su complexión"><option value="mligero">Complexión muy fina y estilizada</option><option value="ligero">Complexión fina</option><option value="medio">Complexión media</option><option value="grande">Complexión grande y robusta</option><option value="gigante">Complexión muy grande</option></optgroup></select>
+  <select id="raza2"></select>
   <div class="hint">Si es un cruce de dos razas (o sus padres eran de complexión distinta), elige la segunda.</div></div>
 <div class="result" aria-live="polite">
   <div class="big" id="r-ideal">–</div>
@@ -44,53 +44,10 @@ PAGE = {
   <div class="big" id="r-raza" style="font-size:clamp(24px,5vw,32px)"></div>
   <div class="sub" id="r-raza-sub"></div>
 </div>
-<p class="note">Los pesos por raza y complexión son los pesos medios de gatos adultos en su peso ideal (condición corporal 5) medidos en un estudio de la Universidad de Múnich con más de 600 gatos (Kienzle y Moik, British Journal of Nutrition, 2011). Son medias: un gato sano puede pesar algo más o algo menos. Estimación basada en la escala de condición corporal de 9 puntos usada en veterinaria, en la que cada punto por encima del ideal equivale aproximadamente a un 10 % más de peso. En gatos con obesidad grave la escala tiende a quedarse corta. Para un plan de adelgazamiento, consulta con tu veterinario.</p>
+<p class="note">Los rangos por raza son los que indican las fichas de raza de las asociaciones felinas TICA y, cuando TICA no da cifra, GCCF; son rangos típicos de la raza, no pesos ideales individuales. Los pesos por complexión son las medias de gatos adultos en su peso ideal medidas por Kienzle y Moik (Universidad de Múnich, British Journal of Nutrition, 2011). Estimación basada en la escala de condición corporal de 9 puntos usada en veterinaria, en la que cada punto por encima del ideal equivale aproximadamente a un 10 % más de peso. En gatos con obesidad grave la escala tiende a quedarse corta. Para un plan de adelgazamiento, consulta con tu veterinario.</p>
 """,
     "js": r"""
-// Peso medio de gatos adultos con condición corporal 5 (Kienzle y Moik, 2011): [hembra, macho] en kg
-// Buscador para los desplegables de raza (filtra sin tener en cuenta tildes ni mayúsculas)
-function buscador(sel,ph){
-  const box=document.createElement('div');box.className='buscar-box';
-  const inp=document.createElement('input');inp.type='search';inp.placeholder=ph;inp.className='buscar';inp.setAttribute('aria-label',ph);inp.autocomplete='off';
-  const no=document.createElement('div');no.className='hint buscar-no';no.textContent='No hay ninguna raza con ese nombre.';no.hidden=true;
-  box.appendChild(inp);box.appendChild(no);sel.parentNode.insertBefore(box,sel);
-  const orig=sel.innerHTML,norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-  inp.addEventListener('input',()=>{
-    const q=norm(inp.value.trim()),prev=sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].text:'';
-    sel.innerHTML=orig;
-    if(q){
-      [...sel.querySelectorAll('option')].forEach(o=>{if(o.value&&!norm(o.text).includes(q))o.remove();});
-      sel.querySelectorAll('optgroup').forEach(g=>{if(!g.children.length)g.remove();});
-      const first=[...sel.options].find(o=>o.value);
-      if(first)first.selected=true;else sel.selectedIndex=0;
-      no.hidden=!!first;
-    } else {const o=[...sel.options].find(o=>o.text===prev);if(o)o.selected=true;no.hidden=true;}
-    calc();
-  });
-}
-const CLASES={mligero:[2.8,3.6,'muy ligera'],ligero:[3.2,4.2,'ligera'],medio:[3.5,4.3,'media'],grande:[4.0,5.1,'grande'],gigante:[4.9,6.1,'gigante']};
-function calcRaza(ideal){
-  const f=v=>v.toFixed(1).replace('.',',');
-  const e1=document.getElementById('raza'),e2=document.getElementById('raza2');
-  const sx=+document.getElementById('sexo').value;
-  const box=document.getElementById('r-raza-box');
-  const n1=e1.value?e1.options[e1.selectedIndex].text:'',n2=e2.value?e2.options[e2.selectedIndex].text:'';
-  const c1=e1.value||e2.value,c2=e1.value&&e2.value?e2.value:'';
-  if(!c1){box.style.display='none';return;}
-  box.style.display='block';
-  const sexo=sx?'macho':'hembra';
-  let ref,t;
-  if(!c2||c2===c1&&n1===n2){ref=CLASES[c1][sx];t='Peso medio de referencia ('+(n1||n2).toLowerCase()+', '+sexo+')';}
-  else{ref=(CLASES[c1][sx]+CLASES[c2][sx])/2;t='Cruce de '+n1.toLowerCase()+' y '+n2.toLowerCase()+' ('+sexo+'): referencia orientativa';}
-  document.getElementById('r-raza-t').textContent=t;
-  document.getElementById('r-raza').textContent='≈ '+f(ref)+' kg';
-  const d=ideal/ref-1;let msg;
-  if(Math.abs(d)<=0.15)msg='El peso ideal calculado ('+f(ideal)+' kg) está cerca de esa media.';
-  else if(d<0)msg='El peso ideal calculado ('+f(ideal)+' kg) queda por debajo de esa media. Puede ser un gato de esqueleto pequeño: lo que manda es su condición corporal.';
-  else msg='El peso ideal calculado ('+f(ideal)+' kg) queda por encima de esa media. Puede ser un gato grande, pero revisa bien su condición corporal y consulta con tu veterinario.';
-  if(c2&&!(c2===c1&&n1===n2))msg='Es la media entre las dos. Un cruce puede parecerse más a uno de los padres. '+msg;
-  document.getElementById('r-raza-sub').textContent=msg;
-}
+""" + razas_js.js("gato", {"mligero":["Complexión muy fina y estilizada",2.8,3.6],"ligero":["Complexión fina",3.2,4.2],"medio":["Complexión media",3.5,4.3],"grande":["Complexión grande y robusta",4.0,5.1],"gigante":["Complexión muy grande",4.9,6.1]}) + r"""
 function calc(){
   const kg=+document.getElementById('peso').value||0;
   const cc=+document.getElementById('cc').value;
@@ -108,7 +65,6 @@ function calc(){
   document.getElementById('r-tip').textContent='💡 '+tip;
   calcRaza(ideal);
 }
-buscador(document.getElementById('raza'),'🔍 Buscar raza o complexión…');buscador(document.getElementById('raza2'),'🔍 Buscar la otra raza…');
 document.querySelectorAll('input,select').forEach(e=>{e.addEventListener('input',calc);e.addEventListener('change',calc);});calc();
 """,
     "article": """
@@ -129,7 +85,7 @@ document.querySelectorAll('input,select').forEach(e=>{e.addEventListener('input'
 <tr><td>8-9</td><td>Obesidad</td><td>≈ 30-40 % más</td><td>≈ 5,2-5,6 kg</td></tr>
 </table>
 <h2>Peso medio según la raza y la complexión</h2>
-<p>A diferencia de los perros, la mayoría de razas de gatos no fijan un peso en su estándar. La mejor referencia es un estudio de la Universidad de Múnich (Kienzle y Moik, 2011) que pesó a más de 600 gatos, de raza y sin pedigrí, y usó solo los que estaban en su peso ideal. Agrupó las razas en cinco clases según su tamaño:</p>
+<p>A diferencia de los perros, los estándares de las razas de gatos casi nunca fijan un peso. Para más de 50 razas, la calculadora usa el rango típico que publican las asociaciones felinas TICA y GCCF en sus fichas de raza. Para el resto, y para los gatos comunes, la mejor referencia es un estudio de la Universidad de Múnich (Kienzle y Moik, 2011) que pesó a más de 600 gatos, de raza y sin pedigrí, y usó solo los que estaban en su peso ideal. Agrupó las razas en cinco clases según su tamaño:</p>
 <table>
 <tr><th>Complexión</th><th>Ejemplo</th><th>Hembras</th><th>Machos</th></tr>
 <tr><td>Muy ligera</td><td>Siamés, oriental</td><td>2,8 kg</td><td>3,6 kg</td></tr>
@@ -139,6 +95,7 @@ document.querySelectorAll('input,select').forEach(e=>{e.addEventListener('input'
 <tr><td>Gigante</td><td>Maine Coon</td><td>4,9 kg</td><td>6,1 kg</td></tr>
 </table>
 <p>Son pesos medios, no límites: un gato sano puede estar algo por encima o por debajo. El mismo estudio vio que incluso gatos de la misma raza y sexo podían caer en clases distintas. Si tu gato es de otra raza o es un gato común, elige en la calculadora la complexión que mejor le describa. Si es un cruce, elige las dos razas o complexiones y te mostraremos una referencia intermedia.</p>
+<p>Verás que los rangos de las asociaciones felinas suelen ser más amplios, y a veces más altos, que las medias de este estudio: describen lo que pesan los gatos de la raza en general, mientras que el estudio solo midió gatos en su peso ideal. Por eso, en cualquier caso, la condición corporal es lo que decide.</p>
 <h2>Por qué el sobrepeso es un problema en los gatos</h2>
 <p>El sobrepeso es muy frecuente en gatos de interior y esterilizados, que se mueven poco y a menudo tienen comida siempre disponible. Los kilos de más se asocian a diabetes, problemas articulares, dificultad para acicalarse y problemas urinarios. Como en los gatos el exceso se reparte por todo el cuerpo, muchos dueños no lo notan hasta que el veterinario lo señala.</p>
 <h2>Cómo ayudar a tu gato a adelgazar sin riesgos</h2>

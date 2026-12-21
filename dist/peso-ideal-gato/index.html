@@ -44,13 +44,9 @@
 <div class="field"><label for="sexo">Sexo</label>
   <select id="sexo"><option value="1">Macho</option><option value="0">Hembra</option></select></div>
 <div class="field"><label for="raza">Raza o complexión (opcional)</label>
-  <select id="raza"><option value="">— Sin indicar —</option>
-    <optgroup label="Razas"><option value="mligero">Siamés u oriental</option><option value="grande">Bosque de Noruega</option><option value="grande">Siberiano</option><option value="gigante">Maine Coon</option></optgroup>
-    <optgroup label="Otra raza o gato común, según su complexión"><option value="mligero">Complexión muy fina y estilizada</option><option value="ligero">Complexión fina</option><option value="medio">Complexión media</option><option value="grande">Complexión grande y robusta</option><option value="gigante">Complexión muy grande</option></optgroup></select></div>
+  <select id="raza"></select></div>
 <div class="field"><label for="raza2">Cruce con… (opcional)</label>
-  <select id="raza2"><option value="">— Sin cruce —</option>
-    <optgroup label="Razas"><option value="mligero">Siamés u oriental</option><option value="grande">Bosque de Noruega</option><option value="grande">Siberiano</option><option value="gigante">Maine Coon</option></optgroup>
-    <optgroup label="Otra raza o gato común, según su complexión"><option value="mligero">Complexión muy fina y estilizada</option><option value="ligero">Complexión fina</option><option value="medio">Complexión media</option><option value="grande">Complexión grande y robusta</option><option value="gigante">Complexión muy grande</option></optgroup></select>
+  <select id="raza2"></select>
   <div class="hint">Si es un cruce de dos razas (o sus padres eran de complexión distinta), elige la segunda.</div></div>
 <div class="result" aria-live="polite">
   <div class="big" id="r-ideal">–</div>
@@ -62,7 +58,7 @@
   <div class="big" id="r-raza" style="font-size:clamp(24px,5vw,32px)"></div>
   <div class="sub" id="r-raza-sub"></div>
 </div>
-<p class="note">Los pesos por raza y complexión son los pesos medios de gatos adultos en su peso ideal (condición corporal 5) medidos en un estudio de la Universidad de Múnich con más de 600 gatos (Kienzle y Moik, British Journal of Nutrition, 2011). Son medias: un gato sano puede pesar algo más o algo menos. Estimación basada en la escala de condición corporal de 9 puntos usada en veterinaria, en la que cada punto por encima del ideal equivale aproximadamente a un 10 % más de peso. En gatos con obesidad grave la escala tiende a quedarse corta. Para un plan de adelgazamiento, consulta con tu veterinario.</p>
+<p class="note">Los rangos por raza son los que indican las fichas de raza de las asociaciones felinas TICA y, cuando TICA no da cifra, GCCF; son rangos típicos de la raza, no pesos ideales individuales. Los pesos por complexión son las medias de gatos adultos en su peso ideal medidas por Kienzle y Moik (Universidad de Múnich, British Journal of Nutrition, 2011). Estimación basada en la escala de condición corporal de 9 puntos usada en veterinaria, en la que cada punto por encima del ideal equivale aproximadamente a un 10 % más de peso. En gatos con obesidad grave la escala tiende a quedarse corta. Para un plan de adelgazamiento, consulta con tu veterinario.</p>
 </section>
 <article>
 <h2>Cuánto debe pesar un gato</h2>
@@ -82,7 +78,7 @@
 <tr><td>8-9</td><td>Obesidad</td><td>≈ 30-40 % más</td><td>≈ 5,2-5,6 kg</td></tr>
 </table>
 <h2>Peso medio según la raza y la complexión</h2>
-<p>A diferencia de los perros, la mayoría de razas de gatos no fijan un peso en su estándar. La mejor referencia es un estudio de la Universidad de Múnich (Kienzle y Moik, 2011) que pesó a más de 600 gatos, de raza y sin pedigrí, y usó solo los que estaban en su peso ideal. Agrupó las razas en cinco clases según su tamaño:</p>
+<p>A diferencia de los perros, los estándares de las razas de gatos casi nunca fijan un peso. Para más de 50 razas, la calculadora usa el rango típico que publican las asociaciones felinas TICA y GCCF en sus fichas de raza. Para el resto, y para los gatos comunes, la mejor referencia es un estudio de la Universidad de Múnich (Kienzle y Moik, 2011) que pesó a más de 600 gatos, de raza y sin pedigrí, y usó solo los que estaban en su peso ideal. Agrupó las razas en cinco clases según su tamaño:</p>
 <table>
 <tr><th>Complexión</th><th>Ejemplo</th><th>Hembras</th><th>Machos</th></tr>
 <tr><td>Muy ligera</td><td>Siamés, oriental</td><td>2,8 kg</td><td>3,6 kg</td></tr>
@@ -92,6 +88,7 @@
 <tr><td>Gigante</td><td>Maine Coon</td><td>4,9 kg</td><td>6,1 kg</td></tr>
 </table>
 <p>Son pesos medios, no límites: un gato sano puede estar algo por encima o por debajo. El mismo estudio vio que incluso gatos de la misma raza y sexo podían caer en clases distintas. Si tu gato es de otra raza o es un gato común, elige en la calculadora la complexión que mejor le describa. Si es un cruce, elige las dos razas o complexiones y te mostraremos una referencia intermedia.</p>
+<p>Verás que los rangos de las asociaciones felinas suelen ser más amplios, y a veces más altos, que las medias de este estudio: describen lo que pesan los gatos de la raza en general, mientras que el estudio solo midió gatos en su peso ideal. Por eso, en cualquier caso, la condición corporal es lo que decide.</p>
 <h2>Por qué el sobrepeso es un problema en los gatos</h2>
 <p>El sobrepeso es muy frecuente en gatos de interior y esterilizados, que se mueven poco y a menudo tienen comida siempre disponible. Los kilos de más se asocian a diabetes, problemas articulares, dificultad para acicalarse y problemas urinarios. Como en los gatos el exceso se reparte por todo el cuerpo, muchos dueños no lo notan hasta que el veterinario lo señala.</p>
 <h2>Cómo ayudar a tu gato a adelgazar sin riesgos</h2>
@@ -110,50 +107,88 @@
 </article>
 <section class="related"><h2>Otras calculadoras</h2><ul><li><a href="/edad-gato-anos-humanos/">Calculadora de edad de gato en años humanos</a></li><li><a href="/cuanto-cuesta-mantener-gato/">¿Cuánto cuesta mantener un gato?</a></li><li><a href="/cuanta-comida-dar-gato/">Calculadora de cuánta comida dar a tu gato</a></li><li><a href="/calculadora-embarazo-gata/">Calculadora de embarazo de gata</a></li><li><a href="/cuanto-cuesta-mantener-perro/">¿Cuánto cuesta mantener un perro?</a></li></ul></section>
 <script>
-// Peso medio de gatos adultos con condición corporal 5 (Kienzle y Moik, 2011): [hembra, macho] en kg
-// Buscador para los desplegables de raza (filtra sin tener en cuenta tildes ni mayúsculas)
+const RAZAS=[{"n": "Abisinio", "alt": "Abyssinian", "f": "TICA", "m": [3.2, 5.4], "h": [2.7, 4.1]}, {"n": "American bobtail", "alt": "", "f": "TICA", "m": [5.4, 7.3], "h": [3.2, 5.0]}, {"n": "American curl", "alt": "", "f": "TICA", "m": [3.2, 4.5], "h": [2.3, 3.6]}, {"n": "Americano de pelo corto", "alt": "American Shorthair", "nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."}, {"n": "Americano de pelo duro", "alt": "American Wirehair", "nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."}, {"n": "Angora turco", "alt": "Turkish Angora", "f": "TICA", "m": [2.3, 4.5]}, {"n": "Asiático (asian)", "alt": "", "f": "GCCF", "m": [5.0, 6.8], "h": [3.6, 5.4]}, {"n": "Australian mist", "alt": "", "f": "GCCF", "m": [3.6, 6.8]}, {"n": "Azul ruso", "alt": "Russian Blue", "f": "GCCF", "m": [3.6, 6.8]}, {"n": "Balinés", "alt": "Balinese", "f": "TICA", "m": [3.6, 5.4], "h": [2.3, 3.6]}, {"n": "Bengalí (bengal)", "alt": "", "f": "TICA", "m": [4.1, 6.8], "h": [2.7, 5.4]}, {"n": "Bobtail de las Kuriles", "alt": "Kurilian Bobtail", "f": "TICA", "m": [0.0, 6.8], "t": "hasta", "h": [3.6, 5.0]}, {"n": "Bobtail japonés", "alt": "Japanese Bobtail", "f": "TICA", "m": [3.6, 4.5], "h": [2.3, 3.2]}, {"n": "Bombay", "alt": "", "nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."}, {"n": "Bosque de Noruega", "alt": "Norwegian Forest Cat", "f": "TICA", "m": [5.4, 8.2], "h": [3.6, 5.4]}, {"n": "Británico de pelo corto (british shorthair)", "alt": "", "f": "TICA", "m": [4.5, 7.3], "h": [3.6, 5.0]}, {"n": "Británico de pelo largo (british longhair)", "alt": "", "f": "TICA", "m": [4.5, 7.3], "h": [3.6, 5.0]}, {"n": "Burmilla", "alt": "", "f": "TICA", "m": [3.6, 5.4]}, {"n": "Burmés", "alt": "Burmese", "f": "GCCF", "m": [5.0, 6.4], "h": [2.7, 4.1]}, {"n": "Cartujo (chartreux)", "alt": "", "f": "TICA", "m": [5.4, 7.3]}, {"n": "Cherubim", "alt": "", "f": "TICA", "m": [6.8, 9.1], "h": [4.5, 6.8]}, {"n": "Cornish rex", "alt": "", "f": "TICA", "m": [3.6, 4.5], "h": [2.3, 3.2]}, {"n": "Cymric (manx de pelo largo)", "alt": "", "f": "TICA", "m": [4.5, 5.4], "h": [3.6, 4.5]}, {"n": "Devon rex", "alt": "", "f": "TICA", "m": [3.2, 4.1], "h": [2.3, 3.2]}, {"n": "Donskoy (don sphynx)", "alt": "Donskoy", "nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."}, {"n": "Esfinge (sphynx)", "alt": "", "f": "TICA", "m": [3.6, 5.4], "h": [3.2, 4.5]}, {"n": "Europeo de pelo corto", "alt": "European Shorthair", "nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."}, {"n": "Exótico de pelo corto", "alt": "Exotic Shorthair", "f": "GCCF", "m": [5.4, 6.4], "h": [3.2, 5.4]}, {"n": "Havana", "alt": "Havana Brown", "f": "TICA", "m": [3.6, 4.5], "h": [2.7, 3.6]}, {"n": "Highlander", "alt": "", "nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."}, {"n": "Himalayo", "alt": "Himalayan", "nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."}, {"n": "Khao manee", "alt": "", "nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."}, {"n": "Korat", "alt": "", "f": "TICA", "m": [3.6, 4.5], "h": [2.7, 3.6]}, {"n": "LaPerm", "alt": "", "f": "TICA", "m": [3.2, 5.4], "h": [2.7, 4.1]}, {"n": "Lykoi (gato lobo)", "alt": "", "f": "TICA", "m": [3.2, 5.4], "h": [2.7, 4.1]}, {"n": "Maine Coon", "alt": "", "f": "TICA", "m": [5.9, 10.0], "h": [4.1, 6.8]}, {"n": "Manx", "alt": "", "f": "TICA", "m": [4.5, 5.4], "h": [3.6, 4.5]}, {"n": "Mau egipcio", "alt": "Egyptian Mau", "f": "GCCF", "m": [3.2, 4.1]}, {"n": "Minuet (napoleón)", "alt": "", "f": "TICA", "m": [3.2, 3.6]}, {"n": "Munchkin", "alt": "", "f": "TICA", "m": [3.2, 4.5], "h": [2.3, 3.2]}, {"n": "Nebelung", "alt": "", "f": "GCCF", "m": [3.6, 7.3]}, {"n": "Neva masquerade", "alt": "", "nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."}, {"n": "Ocicat", "alt": "", "f": "TICA", "m": [4.1, 6.4], "h": [2.7, 4.5]}, {"n": "Oriental de pelo corto", "alt": "Oriental Shorthair", "f": "TICA", "m": [3.6, 5.4], "h": [2.3, 3.6]}, {"n": "Oriental de pelo largo", "alt": "Oriental Longhair", "f": "TICA", "m": [3.6, 5.4], "h": [2.3, 3.6]}, {"n": "Persa", "alt": "Persian", "f": "GCCF", "h": [2.7, 5.4], "mtxt": "suelen pesar más de 5,4 kg"}, {"n": "Peterbald", "alt": "", "f": "TICA", "m": [3.2, 4.5], "h": [2.3, 3.2]}, {"n": "Pixiebob", "alt": "", "f": "TICA", "m": [5.4, 7.7], "h": [3.6, 5.4]}, {"n": "RagaMuffin", "alt": "", "f": "GCCF", "h": [4.5, 6.8], "mtxt": "algunos pasan de 9 kg"}, {"n": "Ragdoll", "alt": "", "f": "TICA", "m": [6.8, 9.1], "h": [4.5, 6.8]}, {"n": "Sagrado de Birmania", "alt": "", "f": "GCCF", "m": [4.5, 6.8], "h": [2.7, 4.5]}, {"n": "Savannah", "alt": "", "nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."}, {"n": "Scottish fold", "alt": "", "f": "TICA", "m": [3.2, 4.5]}, {"n": "Scottish straight", "alt": "", "f": "TICA", "m": [3.2, 4.5]}, {"n": "Selkirk rex", "alt": "", "f": "GCCF", "m": [4.1, 7.3]}, {"n": "Serengeti", "alt": "", "f": "TICA", "m": [4.5, 6.8], "h": [3.6, 5.4]}, {"n": "Siamés", "alt": "Siamese", "f": "TICA", "m": [3.6, 5.4], "h": [2.3, 3.6]}, {"n": "Siberiano", "alt": "", "f": "GCCF", "m": [7.7, 11.8], "h": [5.9, 7.7]}, {"n": "Singapura", "alt": "", "f": "TICA", "m": [2.7, 3.6], "h": [1.8, 2.7]}, {"n": "Snowshoe", "alt": "", "f": "TICA", "m": [4.1, 5.4], "h": [3.2, 4.5]}, {"n": "Sokoke", "alt": "", "f": "GCCF", "m": [2.3, 4.5]}, {"n": "Somalí", "alt": "Somali", "f": "TICA", "m": [3.6, 4.5], "h": [2.7, 3.6]}, {"n": "Suffolk", "alt": "", "f": "GCCF", "m": [4, 5], "h": [3, 3], "t": "aprox"}, {"n": "Thai (siamés tradicional)", "alt": "", "f": "TICA", "m": [4.1, 5.4], "h": [3.2, 4.1]}, {"n": "Tonkinés", "alt": "Tonkinese", "f": "TICA", "m": [3.6, 5.4], "h": [2.7, 3.6]}, {"n": "Toyger", "alt": "", "f": "TICA", "m": [4.5, 6.8], "h": [3.2, 4.5]}, {"n": "Van turco", "alt": "Turkish Van", "f": "TICA", "m": [4.5, 9.1], "h": [3.2, 5.4]}];
+const CLASES={"mligero": ["Complexión muy fina y estilizada", 2.8, 3.6], "ligero": ["Complexión fina", 3.2, 4.2], "medio": ["Complexión media", 3.5, 4.3], "grande": ["Complexión grande y robusta", 4.0, 5.1], "gigante": ["Complexión muy grande", 4.9, 6.1]};
+const ANIMAL='gato';
+
+const fk=v=>v.toFixed(1).replace('.',',');
+const esMacho=()=>+document.getElementById('sexo').value===1;
+function opciones(vacio){
+  let o='<option value="">'+vacio+'</option><optgroup label="Razas">'+RAZAS.map((r,i)=>'<option value="'+i+'" data-alt="'+r.alt+'">'+r.n+'</option>').join('')+'</optgroup>';
+  const k=Object.keys(CLASES);
+  if(k.length)o+='<optgroup label="Otra raza o gato común, según su complexión">'+k.map(c=>'<option value="c:'+c+'">'+CLASES[c][0]+'</option>').join('')+'</optgroup>';
+  return o;
+}
+document.getElementById('raza').innerHTML=opciones(ANIMAL==='gato'?'— Sin indicar —':'— Sin indicar / mestizo —');
+document.getElementById('raza2').innerHTML=opciones(ANIMAL==='gato'?'— Sin cruce —':'— Raza pura (sin cruce) —');
+// Buscador: filtra por nombre en español o nombre original, sin tildes ni mayúsculas
 function buscador(sel,ph){
   const box=document.createElement('div');box.className='buscar-box';
   const inp=document.createElement('input');inp.type='search';inp.placeholder=ph;inp.className='buscar';inp.setAttribute('aria-label',ph);inp.autocomplete='off';
   const no=document.createElement('div');no.className='hint buscar-no';no.textContent='No hay ninguna raza con ese nombre.';no.hidden=true;
   box.appendChild(inp);box.appendChild(no);sel.parentNode.insertBefore(box,sel);
-  const orig=sel.innerHTML,norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const orig=sel.innerHTML,norm=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   inp.addEventListener('input',()=>{
-    const q=norm(inp.value.trim()),prev=sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].text:'';
+    const q=norm(inp.value.trim()),prev=sel.value;
     sel.innerHTML=orig;
     if(q){
-      [...sel.querySelectorAll('option')].forEach(o=>{if(o.value&&!norm(o.text).includes(q))o.remove();});
+      [...sel.querySelectorAll('option')].forEach(o=>{if(o.value&&!norm(o.text+' '+(o.dataset.alt||'')).includes(q))o.remove();});
       sel.querySelectorAll('optgroup').forEach(g=>{if(!g.children.length)g.remove();});
       const first=[...sel.options].find(o=>o.value);
       if(first)first.selected=true;else sel.selectedIndex=0;
       no.hidden=!!first;
-    } else {const o=[...sel.options].find(o=>o.text===prev);if(o)o.selected=true;no.hidden=true;}
+    } else {sel.value=prev;no.hidden=true;}
     calc();
   });
 }
-const CLASES={mligero:[2.8,3.6,'muy ligera'],ligero:[3.2,4.2,'ligera'],medio:[3.5,4.3,'media'],grande:[4.0,5.1,'grande'],gigante:[4.9,6.1,'gigante']};
-function calcRaza(ideal){
-  const f=v=>v.toFixed(1).replace('.',',');
-  const e1=document.getElementById('raza'),e2=document.getElementById('raza2');
-  const sx=+document.getElementById('sexo').value;
-  const box=document.getElementById('r-raza-box');
-  const n1=e1.value?e1.options[e1.selectedIndex].text:'',n2=e2.value?e2.options[e2.selectedIndex].text:'';
-  const c1=e1.value||e2.value,c2=e1.value&&e2.value?e2.value:'';
-  if(!c1){box.style.display='none';return;}
-  box.style.display='block';
-  const sexo=sx?'macho':'hembra';
-  let ref,t;
-  if(!c2||c2===c1&&n1===n2){ref=CLASES[c1][sx];t='Peso medio de referencia ('+(n1||n2).toLowerCase()+', '+sexo+')';}
-  else{ref=(CLASES[c1][sx]+CLASES[c2][sx])/2;t='Cruce de '+n1.toLowerCase()+' y '+n2.toLowerCase()+' ('+sexo+'): referencia orientativa';}
-  document.getElementById('r-raza-t').textContent=t;
-  document.getElementById('r-raza').textContent='≈ '+f(ref)+' kg';
-  const d=ideal/ref-1;let msg;
-  if(Math.abs(d)<=0.15)msg='El peso ideal calculado ('+f(ideal)+' kg) está cerca de esa media.';
-  else if(d<0)msg='El peso ideal calculado ('+f(ideal)+' kg) queda por debajo de esa media. Puede ser un gato de esqueleto pequeño: lo que manda es su condición corporal.';
-  else msg='El peso ideal calculado ('+f(ideal)+' kg) queda por encima de esa media. Puede ser un gato grande, pero revisa bien su condición corporal y consulta con tu veterinario.';
-  if(c2&&!(c2===c1&&n1===n2))msg='Es la media entre las dos. Un cruce puede parecerse más a uno de los padres. '+msg;
-  document.getElementById('r-raza-sub').textContent=msg;
+buscador(document.getElementById('raza'),'🔍 Buscar raza…');
+buscador(document.getElementById('raza2'),'🔍 Buscar la otra raza del cruce…');
+// Rango de peso de una opción para el sexo elegido
+function info(v){
+  const m=esMacho();
+  if(v.startsWith('c:')){const c=CLASES[v.slice(2)],x=m?c[2]:c[1];return {n:c[0].toLowerCase(),lo:x,hi:x,media:true};}
+  const r=RAZAS[+v],res={n:r.n};
+  if(r.nd)return Object.assign(res,{nd:r.nd});
+  const a=m?r.m:(r.h||r.m),comun=!r.h&&!!r.m;
+  if(!a){return Object.assign(res,{nd:m?'Para los machos de esta raza la referencia no da un rango: solo indica que '+(r.mtxt||'pesan más que las hembras')+'.':'No hay referencia de peso para las hembras de esta raza.'});}
+  return Object.assign(res,{lo:a[0],hi:a[1],hasta:a[0]===0,comun:comun,f:r.f});
 }
+function texto(x){return x.hasta?'hasta '+fk(x.hi)+' kg':(x.lo===x.hi?'≈ '+fk(x.hi)+' kg':fk(x.lo)+' – '+fk(x.hi)+' kg');}
+function compara(ideal,lo,hi,hasta,aprox){
+  const s='El peso ideal calculado ('+fk(ideal)+' kg) ';
+  const bajo=hasta?false:(aprox?ideal<lo*0.85:ideal<lo*0.9), alto=aprox?ideal>hi*1.15:ideal>hi*1.1;
+  if(!bajo&&!alto)return s+'encaja con lo habitual.';
+  if(bajo)return s+'queda por debajo de lo habitual. Puede ser un ejemplar pequeño: lo que manda es su condición corporal, no la tabla.';
+  return s+'queda por encima de lo habitual. Puede ser un ejemplar grande o un cruce: revisa bien su condición corporal y consulta con tu veterinario.';
+}
+function calcRaza(ideal){
+  const v1=document.getElementById('raza').value,v2=document.getElementById('raza2').value;
+  const box=document.getElementById('r-raza-box'),T=document.getElementById('r-raza-t'),B=document.getElementById('r-raza'),S=document.getElementById('r-raza-sub');
+  const a=v1||v2,b=v1&&v2&&v1!==v2?v2:'';
+  if(!a){box.style.display='none';return;}
+  box.style.display='block';
+  const sx=esMacho()?'macho':'hembra',x=info(a);
+  if(!b){
+    if(x.nd){T.textContent=x.n;B.textContent='Sin peso de referencia';S.textContent=x.nd+' Guíate por la condición corporal.';return;}
+    T.textContent=x.media?'Peso medio de un gato de '+x.n+' ('+sx+') en su peso ideal':'Peso de '+x.n+' adulto ('+sx+')';
+    B.textContent=x.media?'≈ '+fk(x.hi)+' kg':texto(x);
+    let s=compara(ideal,x.lo,x.hi,x.hasta,x.lo===x.hi);
+    if(x.comun&&!x.hasta&&x.lo!==x.hi)s+=' Esta referencia no distingue entre machos y hembras: los machos suelen estar en la parte alta del rango y las hembras en la baja.';
+    S.textContent=s;return;
+  }
+  const y=info(b);
+  T.textContent='Cruce de '+x.n+' y '+y.n+' ('+sx+'): referencia orientativa';
+  if(x.nd||y.nd){const ok=x.nd?y:x,no=x.nd?x:y;
+    if(ok.nd){B.textContent='Sin peso de referencia';S.textContent='Ninguna de las dos tiene un peso de referencia. Guíate por la condición corporal.';return;}
+    B.textContent=ok.media?'≈ '+fk(ok.hi)+' kg':texto(ok);
+    S.textContent='Solo tenemos referencia de '+ok.n+' ('+no.n+' no tiene un peso fijado), así que el cruce puede pesar bastante más o menos. Guíate sobre todo por la condición corporal.';return;}
+  const lx=x.hasta?x.hi:x.lo,ly=y.hasta?y.hi:y.lo,hi=(x.hi+y.hi)/2,lo=Math.min((lx+ly)/2,hi);
+  B.textContent=lo===hi?'≈ '+fk(hi)+' kg':'≈ '+fk(lo)+' – '+fk(hi)+' kg';
+  const mn=Math.min(x.hasta?Infinity:x.lo,y.hasta?Infinity:y.lo),mx=Math.max(x.hi,y.hi);
+  const rango=mn===Infinity?'no suele pasar de '+fk(mx)+' kg':(x.hasta||y.hasta?'puede ir desde menos de '+fk(Math.min(x.hasta?x.hi:99,y.hasta?y.hi:99))+' kg hasta '+fk(mx)+' kg':'puede estar en cualquier punto entre '+fk(mn)+' y '+fk(mx)+' kg');
+  S.textContent='Es la media entre las dos. Un cruce puede parecerse más a uno de los padres: su peso adulto '+rango+'. '+compara(ideal,lo,hi,false,lo===hi);
+}
+
 function calc(){
   const kg=+document.getElementById('peso').value||0;
   const cc=+document.getElementById('cc').value;
@@ -171,7 +206,6 @@ function calc(){
   document.getElementById('r-tip').textContent='💡 '+tip;
   calcRaza(ideal);
 }
-buscador(document.getElementById('raza'),'🔍 Buscar raza o complexión…');buscador(document.getElementById('raza2'),'🔍 Buscar la otra raza…');
 document.querySelectorAll('input,select').forEach(e=>{e.addEventListener('input',calc);e.addEventListener('change',calc);});calc();
 </script>
 </main>

@@ -1,0 +1,741 @@
+[
+{
+"n": "Abisinio",
+"alt": "Abyssinian",
+"f": "TICA",
+"m": [
+3.2,
+5.4
+],
+"h": [
+2.7,
+4.1
+]
+},
+{
+"n": "American bobtail",
+"alt": "",
+"f": "TICA",
+"m": [
+5.4,
+7.3
+],
+"h": [
+3.2,
+5.0
+]
+},
+{
+"n": "American curl",
+"alt": "",
+"f": "TICA",
+"m": [
+3.2,
+4.5
+],
+"h": [
+2.3,
+3.6
+]
+},
+{
+"n": "Americano de pelo corto",
+"alt": "American Shorthair",
+"nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."
+},
+{
+"n": "Americano de pelo duro",
+"alt": "American Wirehair",
+"nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."
+},
+{
+"n": "Angora turco",
+"alt": "Turkish Angora",
+"f": "TICA",
+"m": [
+2.3,
+4.5
+]
+},
+{
+"n": "Asiático (asian)",
+"alt": "",
+"f": "GCCF",
+"m": [
+5.0,
+6.8
+],
+"h": [
+3.6,
+5.4
+]
+},
+{
+"n": "Australian mist",
+"alt": "",
+"f": "GCCF",
+"m": [
+3.6,
+6.8
+]
+},
+{
+"n": "Azul ruso",
+"alt": "Russian Blue",
+"f": "GCCF",
+"m": [
+3.6,
+6.8
+]
+},
+{
+"n": "Balinés",
+"alt": "Balinese",
+"f": "TICA",
+"m": [
+3.6,
+5.4
+],
+"h": [
+2.3,
+3.6
+]
+},
+{
+"n": "Bengalí (bengal)",
+"alt": "",
+"f": "TICA",
+"m": [
+4.1,
+6.8
+],
+"h": [
+2.7,
+5.4
+]
+},
+{
+"n": "Bobtail de las Kuriles",
+"alt": "Kurilian Bobtail",
+"f": "TICA",
+"m": [
+0.0,
+6.8
+],
+"t": "hasta",
+"h": [
+3.6,
+5.0
+]
+},
+{
+"n": "Bobtail japonés",
+"alt": "Japanese Bobtail",
+"f": "TICA",
+"m": [
+3.6,
+4.5
+],
+"h": [
+2.3,
+3.2
+]
+},
+{
+"n": "Bombay",
+"alt": "",
+"nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."
+},
+{
+"n": "Bosque de Noruega",
+"alt": "Norwegian Forest Cat",
+"f": "TICA",
+"m": [
+5.4,
+8.2
+],
+"h": [
+3.6,
+5.4
+]
+},
+{
+"n": "Británico de pelo corto (british shorthair)",
+"alt": "",
+"f": "TICA",
+"m": [
+4.5,
+7.3
+],
+"h": [
+3.6,
+5.0
+]
+},
+{
+"n": "Británico de pelo largo (british longhair)",
+"alt": "",
+"f": "TICA",
+"m": [
+4.5,
+7.3
+],
+"h": [
+3.6,
+5.0
+]
+},
+{
+"n": "Burmilla",
+"alt": "",
+"f": "TICA",
+"m": [
+3.6,
+5.4
+]
+},
+{
+"n": "Burmés",
+"alt": "Burmese",
+"f": "GCCF",
+"m": [
+5.0,
+6.4
+],
+"h": [
+2.7,
+4.1
+]
+},
+{
+"n": "Cartujo (chartreux)",
+"alt": "",
+"f": "TICA",
+"m": [
+5.4,
+7.3
+]
+},
+{
+"n": "Cherubim",
+"alt": "",
+"f": "TICA",
+"m": [
+6.8,
+9.1
+],
+"h": [
+4.5,
+6.8
+]
+},
+{
+"n": "Cornish rex",
+"alt": "",
+"f": "TICA",
+"m": [
+3.6,
+4.5
+],
+"h": [
+2.3,
+3.2
+]
+},
+{
+"n": "Cymric (manx de pelo largo)",
+"alt": "",
+"f": "TICA",
+"m": [
+4.5,
+5.4
+],
+"h": [
+3.6,
+4.5
+]
+},
+{
+"n": "Devon rex",
+"alt": "",
+"f": "TICA",
+"m": [
+3.2,
+4.1
+],
+"h": [
+2.3,
+3.2
+]
+},
+{
+"n": "Donskoy (don sphynx)",
+"alt": "Donskoy",
+"nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."
+},
+{
+"n": "Esfinge (sphynx)",
+"alt": "",
+"f": "TICA",
+"m": [
+3.6,
+5.4
+],
+"h": [
+3.2,
+4.5
+]
+},
+{
+"n": "Europeo de pelo corto",
+"alt": "European Shorthair",
+"nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."
+},
+{
+"n": "Exótico de pelo corto",
+"alt": "Exotic Shorthair",
+"f": "GCCF",
+"m": [
+5.4,
+6.4
+],
+"h": [
+3.2,
+5.4
+]
+},
+{
+"n": "Havana",
+"alt": "Havana Brown",
+"f": "TICA",
+"m": [
+3.6,
+4.5
+],
+"h": [
+2.7,
+3.6
+]
+},
+{
+"n": "Highlander",
+"alt": "",
+"nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."
+},
+{
+"n": "Himalayo",
+"alt": "Himalayan",
+"nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."
+},
+{
+"n": "Khao manee",
+"alt": "",
+"nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."
+},
+{
+"n": "Korat",
+"alt": "",
+"f": "TICA",
+"m": [
+3.6,
+4.5
+],
+"h": [
+2.7,
+3.6
+]
+},
+{
+"n": "LaPerm",
+"alt": "",
+"f": "TICA",
+"m": [
+3.2,
+5.4
+],
+"h": [
+2.7,
+4.1
+]
+},
+{
+"n": "Lykoi (gato lobo)",
+"alt": "",
+"f": "TICA",
+"m": [
+3.2,
+5.4
+],
+"h": [
+2.7,
+4.1
+]
+},
+{
+"n": "Maine Coon",
+"alt": "",
+"f": "TICA",
+"m": [
+5.9,
+10.0
+],
+"h": [
+4.1,
+6.8
+]
+},
+{
+"n": "Manx",
+"alt": "",
+"f": "TICA",
+"m": [
+4.5,
+5.4
+],
+"h": [
+3.6,
+4.5
+]
+},
+{
+"n": "Mau egipcio",
+"alt": "Egyptian Mau",
+"f": "GCCF",
+"m": [
+3.2,
+4.1
+]
+},
+{
+"n": "Minuet (napoleón)",
+"alt": "",
+"f": "TICA",
+"m": [
+3.2,
+3.6
+]
+},
+{
+"n": "Munchkin",
+"alt": "",
+"f": "TICA",
+"m": [
+3.2,
+4.5
+],
+"h": [
+2.3,
+3.2
+]
+},
+{
+"n": "Nebelung",
+"alt": "",
+"f": "GCCF",
+"m": [
+3.6,
+7.3
+]
+},
+{
+"n": "Neva masquerade",
+"alt": "",
+"nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."
+},
+{
+"n": "Ocicat",
+"alt": "",
+"f": "TICA",
+"m": [
+4.1,
+6.4
+],
+"h": [
+2.7,
+4.5
+]
+},
+{
+"n": "Oriental de pelo corto",
+"alt": "Oriental Shorthair",
+"f": "TICA",
+"m": [
+3.6,
+5.4
+],
+"h": [
+2.3,
+3.6
+]
+},
+{
+"n": "Oriental de pelo largo",
+"alt": "Oriental Longhair",
+"f": "TICA",
+"m": [
+3.6,
+5.4
+],
+"h": [
+2.3,
+3.6
+]
+},
+{
+"n": "Persa",
+"alt": "Persian",
+"f": "GCCF",
+"h": [
+2.7,
+5.4
+],
+"mtxt": "suelen pesar más de 5,4 kg"
+},
+{
+"n": "Peterbald",
+"alt": "",
+"f": "TICA",
+"m": [
+3.2,
+4.5
+],
+"h": [
+2.3,
+3.2
+]
+},
+{
+"n": "Pixiebob",
+"alt": "",
+"f": "TICA",
+"m": [
+5.4,
+7.7
+],
+"h": [
+3.6,
+5.4
+]
+},
+{
+"n": "RagaMuffin",
+"alt": "",
+"f": "GCCF",
+"h": [
+4.5,
+6.8
+],
+"mtxt": "algunos pasan de 9 kg"
+},
+{
+"n": "Ragdoll",
+"alt": "",
+"f": "TICA",
+"m": [
+6.8,
+9.1
+],
+"h": [
+4.5,
+6.8
+]
+},
+{
+"n": "Sagrado de Birmania",
+"alt": "",
+"f": "GCCF",
+"m": [
+4.5,
+6.8
+],
+"h": [
+2.7,
+4.5
+]
+},
+{
+"n": "Savannah",
+"alt": "",
+"nd": "Las asociaciones felinas no dan un peso concreto para esta raza. Puedes elegir su complexión al final de la lista."
+},
+{
+"n": "Scottish fold",
+"alt": "",
+"f": "TICA",
+"m": [
+3.2,
+4.5
+]
+},
+{
+"n": "Scottish straight",
+"alt": "",
+"f": "TICA",
+"m": [
+3.2,
+4.5
+]
+},
+{
+"n": "Selkirk rex",
+"alt": "",
+"f": "GCCF",
+"m": [
+4.1,
+7.3
+]
+},
+{
+"n": "Serengeti",
+"alt": "",
+"f": "TICA",
+"m": [
+4.5,
+6.8
+],
+"h": [
+3.6,
+5.4
+]
+},
+{
+"n": "Siamés",
+"alt": "Siamese",
+"f": "TICA",
+"m": [
+3.6,
+5.4
+],
+"h": [
+2.3,
+3.6
+]
+},
+{
+"n": "Siberiano",
+"alt": "",
+"f": "GCCF",
+"m": [
+7.7,
+11.8
+],
+"h": [
+5.9,
+7.7
+]
+},
+{
+"n": "Singapura",
+"alt": "",
+"f": "TICA",
+"m": [
+2.7,
+3.6
+],
+"h": [
+1.8,
+2.7
+]
+},
+{
+"n": "Snowshoe",
+"alt": "",
+"f": "TICA",
+"m": [
+4.1,
+5.4
+],
+"h": [
+3.2,
+4.5
+]
+},
+{
+"n": "Sokoke",
+"alt": "",
+"f": "GCCF",
+"m": [
+2.3,
+4.5
+]
+},
+{
+"n": "Somalí",
+"alt": "Somali",
+"f": "TICA",
+"m": [
+3.6,
+4.5
+],
+"h": [
+2.7,
+3.6
+]
+},
+{
+"n": "Suffolk",
+"alt": "",
+"f": "GCCF",
+"m": [
+4,
+5
+],
+"h": [
+3,
+3
+],
+"t": "aprox"
+},
+{
+"n": "Thai (siamés tradicional)",
+"alt": "",
+"f": "TICA",
+"m": [
+4.1,
+5.4
+],
+"h": [
+3.2,
+4.1
+]
+},
+{
+"n": "Tonkinés",
+"alt": "Tonkinese",
+"f": "TICA",
+"m": [
+3.6,
+5.4
+],
+"h": [
+2.7,
+3.6
+]
+},
+{
+"n": "Toyger",
+"alt": "",
+"f": "TICA",
+"m": [
+4.5,
+6.8
+],
+"h": [
+3.2,
+4.5
+]
+},
+{
+"n": "Van turco",
+"alt": "Turkish Van",
+"f": "TICA",
+"m": [
+4.5,
+9.1
+],
+"h": [
+3.2,
+5.4
+]
+}
+]
