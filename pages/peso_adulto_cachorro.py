@@ -89,7 +89,7 @@ document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',
 <li><strong>Peso actual inadecuado:</strong> si el cachorro está muy delgado o demasiado gordo, la estimación arrastrará ese error.</li>
 </ul>
 <h2>Cómo cuidar su crecimiento</h2>
-<p>Un cachorro no debe crecer lo más rápido posible, sino a un ritmo constante. En las razas grandes, el exceso de comida y de calorías se asocia a problemas de desarrollo de huesos y articulaciones. Calcula su ración con la <a href="/cuanto-pienso-dar-perro/">calculadora de pienso</a>, pésalo con regularidad y, cuando sea adulto, comprueba su condición corporal con la <a href="/peso-ideal-perro/">calculadora de peso ideal</a>. Si quieres saber cuántos años humanos tiene, prueba la <a href="/edad-perro-anos-humanos/">calculadora de edad del perro</a>.</p>
+<p>Un cachorro no debe crecer lo más rápido posible, sino a un ritmo constante. En las razas grandes, el exceso de comida y de calorías se asocia a problemas de desarrollo de huesos y articulaciones. Calcula su ración con la <a href="/cuanto-pienso-dar-cachorro/">calculadora de pienso para cachorros</a>, pésalo con regularidad y, cuando sea adulto, comprueba su condición corporal con la <a href="/peso-ideal-perro/">calculadora de peso ideal</a>. Si quieres saber cuántos años humanos tiene, prueba la <a href="/edad-perro-anos-humanos/">calculadora de edad del perro</a>.</p>
 """,
     "faq": [
         ("¿Cómo puedo saber cuánto va a crecer mi cachorro?", "La forma más práctica es comparar su peso actual con la curva de crecimiento típica de su tamaño de raza, que es lo que hace esta calculadora. Repetir el cálculo cada pocas semanas da una estimación más fiable que hacerlo una sola vez."),

@@ -16,5 +16,7 @@
 - [ ] Calorías de comida casera / BARF para perros (ración en gramos de carne, verdura…) — solo con fuentes veterinarias fiables
 - [ ] Cuántas cajas de arena necesito (regla n.º de gatos + 1) y dónde ponerlas
 - [ ] Calendario de crecimiento del cachorro: tabla de pesos esperados semana a semana (a partir de la curva de peso-adulto-cachorro)
-- [ ] Cuánta comida dar a un cachorro según edad y peso adulto estimado (enlazar con peso-adulto-cachorro)
+- [x] Cuánta comida dar a un cachorro según edad y peso adulto estimado (enlazar con peso-adulto-cachorro)
 - [x] Peso ideal del gato por raza (como el selector de razas de peso-ideal-perro)
+- [ ] Cuánta comida dar a un gatito (ecuación de crecimiento del NRC para gatos, como la de cachorros)
+- [ ] Cuándo cambiar de pienso de cachorro a adulto (según tamaño de raza) — valorar si basta con una sección en cuanto-pienso-dar-cachorro
