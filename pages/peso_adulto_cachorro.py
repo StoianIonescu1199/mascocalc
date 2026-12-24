@@ -1,6 +1,7 @@
 PAGE = {
     "order": 4,
     "slug": "peso-adulto-cachorro",
+    "related": ["cuanto-pienso-dar-cachorro", "peso-ideal-perro", "cuanto-pienso-dar-perro", "edad-perro-anos-humanos", "cuantos-premios-al-dia-perro-gato"],
     "animal": "perro",
     "icon": "🐕",
     "title": "¿Cuánto pesará mi cachorro de adulto? Calculadora de peso adulto",

@@ -1,6 +1,7 @@
 PAGE = {
     "order": 10,
     "slug": "edad-gato-anos-humanos",
+    "related": ["edad-perro-anos-humanos", "peso-ideal-gato", "cuanta-comida-dar-gato", "cuanto-cuesta-mantener-gato", "calculadora-embarazo-gata"],
     "animal": "gato",
     "icon": "🎂",
     "title": "Edad de un gato en años humanos: calculadora y tabla",

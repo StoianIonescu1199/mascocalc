@@ -1,6 +1,7 @@
 PAGE = {
     "order": 11,
     "slug": "cuanto-cuesta-mantener-gato",
+    "related": ["cuanta-comida-dar-gato", "peso-ideal-gato", "edad-gato-anos-humanos", "cuanto-cuesta-mantener-perro", "cuanta-agua-debe-beber-perro-gato"],
     "animal": "gato",
     "icon": "💶",
     "title": "¿Cuánto cuesta mantener un gato al mes? Calculadora de gastos",

@@ -1,6 +1,7 @@
 PAGE = {
     "order": 5,
     "slug": "cuanta-agua-debe-beber-perro-gato",
+    "related": ["cuanto-pienso-dar-perro", "cuanta-comida-dar-gato", "cuantos-premios-al-dia-perro-gato", "peso-ideal-perro", "peso-ideal-gato"],
     "animal": "ambos",
     "icon": "💧",
     "title": "¿Cuánta agua debe beber mi perro o mi gato al día? Calculadora",

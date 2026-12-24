@@ -1,6 +1,7 @@
 PAGE = {
     "order": 12,
     "slug": "cuanta-comida-dar-gato",
+    "related": ["peso-ideal-gato", "cuanta-agua-debe-beber-perro-gato", "cuantos-premios-al-dia-perro-gato", "cuanto-cuesta-mantener-gato", "edad-gato-anos-humanos"],
     "animal": "gato",
     "icon": "🥣",
     "title": "¿Cuánta comida dar a mi gato al día? Calculadora de pienso y húmedo",

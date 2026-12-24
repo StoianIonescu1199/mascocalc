@@ -5,6 +5,7 @@ import razas_js
 PAGE = {
     "order": 3,
     "slug": "peso-ideal-perro",
+    "related": ["cuanto-pienso-dar-perro", "peso-adulto-cachorro", "cuantos-premios-al-dia-perro-gato", "peso-ideal-gato", "edad-perro-anos-humanos"],
     "animal": "perro",
     "icon": "⚖️",
     "title": "Peso ideal de mi perro: calculadora según su condición corporal",

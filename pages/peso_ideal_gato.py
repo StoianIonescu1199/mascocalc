@@ -5,6 +5,7 @@ import razas_js
 PAGE = {
     "order": 14,
     "slug": "peso-ideal-gato",
+    "related": ["cuanta-comida-dar-gato", "cuantos-premios-al-dia-perro-gato", "edad-gato-anos-humanos", "cuanta-agua-debe-beber-perro-gato", "peso-ideal-perro"],
     "animal": "gato",
     "icon": "⚖️",
     "title": "Peso ideal de mi gato: calculadora según su condición corporal",

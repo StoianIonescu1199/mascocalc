@@ -21,3 +21,8 @@ https://mascocalc.hola-mimopetshop.workers.dev
 
 ## Monetización (pendiente)
 - Amazon Afiliados y AdSense aún no están dados de alta: NO poner enlaces de afiliado inventados.
+
+## SEO
+- Cada página tiene `"related"` (5 slugs de calculadoras relacionadas de verdad): rellénalo en las nuevas.
+- La fecha de "Última revisión" y el `lastmod` del sitemap salen del último commit de cada `pages/*.py`: haz commit de pages/ antes de compilar dist/ (o vuelve a compilar tras el commit).
+- Tras publicar páginas nuevas: `python3 tools/indexnow.py` (avisa a Bing/Yandex; el archivo de clave está en `static/`, NO borrarlo). Google no usa IndexNow: el sitemap se envía en Search Console.

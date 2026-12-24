@@ -1,6 +1,7 @@
 PAGE = {
     "order": 5,
     "slug": "cuanto-pienso-dar-cachorro",
+    "related": ["peso-adulto-cachorro", "cuanto-pienso-dar-perro", "cuantos-premios-al-dia-perro-gato", "peso-ideal-perro", "cuanta-agua-debe-beber-perro-gato"],
     "animal": "perro",
     "icon": "🍼",
     "title": "¿Cuánto pienso dar a un cachorro? Calculadora por edad y peso adulto",

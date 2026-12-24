@@ -1,6 +1,7 @@
 PAGE = {
     "order": 4,
     "slug": "calculadora-embarazo-perra",
+    "related": ["cuanto-pienso-dar-cachorro", "peso-adulto-cachorro", "calculadora-embarazo-gata", "edad-perro-anos-humanos", "cuanto-cuesta-mantener-perro"],
     "animal": "perro",
     "icon": "🍼",
     "title": "Calculadora de embarazo de perra: fecha probable de parto",

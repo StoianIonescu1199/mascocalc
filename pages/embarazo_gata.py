@@ -1,6 +1,7 @@
 PAGE = {
     "order": 13,
     "slug": "calculadora-embarazo-gata",
+    "related": ["cuanta-comida-dar-gato", "edad-gato-anos-humanos", "calculadora-embarazo-perra", "cuanto-cuesta-mantener-gato", "peso-ideal-gato"],
     "animal": "gato",
     "icon": "🍼",
     "title": "Calculadora de embarazo de gata: fecha probable de parto",

@@ -1,6 +1,7 @@
 PAGE = {
     "order": 2,
     "slug": "cuanto-pienso-dar-perro",
+    "related": ["cuanto-pienso-dar-cachorro", "peso-ideal-perro", "cuantos-premios-al-dia-perro-gato", "cuanta-agua-debe-beber-perro-gato", "cuanto-cuesta-mantener-perro"],
     "animal": "perro",
     "icon": "🥣",
     "title": "¿Cuánto pienso dar a mi perro al día? Calculadora de ración",

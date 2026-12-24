@@ -1,6 +1,7 @@
 PAGE = {
     "order": 12,
     "slug": "cuantos-premios-al-dia-perro-gato",
+    "related": ["cuanto-pienso-dar-perro", "cuanta-comida-dar-gato", "peso-ideal-perro", "peso-ideal-gato", "cuanto-pienso-dar-cachorro"],
     "animal": "ambos",
     "icon": "🦴",
     "title": "¿Cuántos premios puedo darle al día? Calculadora de calorías de snacks para perros y gatos",

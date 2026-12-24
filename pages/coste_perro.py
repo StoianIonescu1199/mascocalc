@@ -1,6 +1,7 @@
 PAGE = {
     "order": 0,
     "slug": "cuanto-cuesta-mantener-perro",
+    "related": ["cuanto-pienso-dar-perro", "cuanto-pienso-dar-cachorro", "peso-ideal-perro", "edad-perro-anos-humanos", "cuanto-cuesta-mantener-gato"],
     "animal": "perro",
     "icon": "💶",
     "title": "¿Cuánto cuesta mantener un perro al mes? Calculadora de gastos",

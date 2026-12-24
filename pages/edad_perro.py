@@ -1,6 +1,7 @@
 PAGE = {
     "order": 1,
     "slug": "edad-perro-anos-humanos",
+    "related": ["edad-gato-anos-humanos", "peso-ideal-perro", "cuanto-pienso-dar-perro", "peso-adulto-cachorro", "calculadora-embarazo-perra"],
     "animal": "perro",
     "icon": "🎂",
     "title": "Edad de un perro en años humanos: calculadora según su tamaño",
