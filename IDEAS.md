@@ -18,5 +18,7 @@
 - [ ] Calendario de crecimiento del cachorro: tabla de pesos esperados semana a semana (a partir de la curva de peso-adulto-cachorro)
 - [x] Cuánta comida dar a un cachorro según edad y peso adulto estimado (enlazar con peso-adulto-cachorro)
 - [x] Peso ideal del gato por raza (como el selector de razas de peso-ideal-perro)
-- [ ] Cuánta comida dar a un gatito (ecuación de crecimiento del NRC para gatos, como la de cachorros)
+- [x] Cuánta comida dar a un gatito (ecuación de crecimiento del NRC para gatos, como la de cachorros)
 - [ ] Cuándo cambiar de pienso de cachorro a adulto (según tamaño de raza) — valorar si basta con una sección en cuanto-pienso-dar-cachorro
+- [ ] Calendario de desparasitación del gatito/cachorro (orientativo, sin productos ni dosis, remitir al veterinario) — valorar si aporta algo propio
+- [ ] Cuánto engorda un gatito por semana: tabla de peso esperado por edad (solo si hay fuente veterinaria fiable de curvas de crecimiento felino)
