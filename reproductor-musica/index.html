@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Surco, reproductor de música</title>
+<meta name="claude:search" content="Reproductor de música que funciona en el navegador con los archivos de audio de cada persona y con música en línea. Sugiere canciones y videoclips, y permite buscarlos, añadir canciones o carpetas, verlas por álbum o artista, crear listas, marcar favoritas y ajustar el ecualizador. Muestra un vinilo que gira sobre un panel rosa. También: music player, MP3 player, reproductor de MP3.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Reproductor de música libre: tus archivos, sugerencias, búsqueda en línea y videoclips, sin cuentas.">
+<meta name="theme-color" content="#ffb0c4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <section id="now" aria-label="Sonando ahora">
+    <button id="collapse" class="ic" aria-label="Volver a la biblioteca" data-i="down"></button>
+    <div id="deck" aria-hidden="true">
+      <div id="disc"><div id="label"></div></div>
+      <svg id="arm" viewBox="0 0 100 200"><circle cx="70" cy="24" r="17"/><path d="M70 24V120L48 168"/><path class="head" d="M53 158 40 187"/></svg>
+    </div>
+    <div id="meta"><h1 id="title">Surco</h1><p id="artist"></p></div>
+    <div id="seekbox">
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Posición de la canción">
+      <div><span id="pos">0:00</span><span id="dur">0:00</span></div>
+    </div>
+    <div id="controls">
+      <button id="shuffle" class="ic" aria-label="Orden aleatorio" aria-pressed="false" data-i="shuffle"></button>
+      <button id="prev" class="ic" aria-label="Anterior" data-i="prev"></button>
+      <button id="play" class="ic toggle" aria-label="Reproducir" data-i="play"></button>
+      <button id="next" class="ic" aria-label="Siguiente" data-i="next"></button>
+      <button id="repeat" class="ic" aria-label="Repetir: no" data-i="repeat"></button>
+    </div>
+    <div id="extra">
+      <button id="fav" class="ic" aria-label="Favorita" aria-pressed="false" data-i="heart"></button>
+      <button id="video" class="ic" aria-label="Ver el videoclip" title="Ver el videoclip" data-i="film"></button>
+      <button id="mute" class="ic" aria-label="Silenciar" aria-pressed="false" data-i="vol"></button>
+      <input id="volume" type="range" min="0" max="100" value="100" aria-label="Volumen">
+      <button id="sound" class="ic" aria-label="Sonido y temporizador" data-i="tune"></button>
+    </div>
+  </section>
+
+  <main id="library">
+    <header>
+      <div id="searchbox"><input id="search" type="search" placeholder="Buscar música o videoclips" aria-label="Buscar música o videoclips" autocomplete="off"></div>
+      <button id="add" class="solid">Añadir música</button>
+    </header>
+    <nav id="tabs" aria-label="Secciones"></nav>
+    <div id="view" tabindex="-1"></div>
+  </main>
+
+  <div id="mini">
+    <button id="expand" aria-label="Abrir el reproductor"><span id="miniart"></span><span><b id="minititle">Surco</b><small id="miniartist"></small></span></button>
+    <button class="ic toggle" aria-label="Reproducir" data-i="play"></button>
+    <button id="mininext" class="ic" aria-label="Siguiente" data-i="next"></button>
+    <i id="miniprogress"></i>
+  </div>
+</div>
+<div id="drop" hidden><p>Suelta aquí tu música</p></div>
+<div id="toast" role="status" hidden><span></span><button hidden></button></div>
+<dialog id="dialog"></dialog>
+<input id="files" type="file" multiple accept="audio/*,.mp3,.m4a,.aac,.flac,.ogg,.oga,.opus,.wav,.webm" hidden>
+<input id="folder" type="file" webkitdirectory multiple hidden>
+<audio id="audio" preload="auto"></audio>
+<audio id="audio-web" preload="none"></audio>
+<script src="js/tags.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/db.js"></script>
+<script src="js/online.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
