@@ -186,6 +186,7 @@ def build_about(pages):
 <ul>
 <li><strong>Energía en reposo (RER):</strong> 70 × peso<sup>0,75</sup> kcal al día, multiplicada por un factor según la etapa de vida y la actividad. Es la fórmula estándar en nutrición clínica veterinaria. La usamos en las calculadoras de ración de perro y gato, agua y premios.</li>
 <li><strong>Cachorros en crecimiento:</strong> ecuación del NRC, <em>Nutrient Requirements of Dogs and Cats</em> (National Research Council, 2006): 130 × peso<sup>0,75</sup> × 3,2 × (e<sup>−0,87p</sup> − 0,1), donde p es el peso actual dividido entre el peso adulto.</li>
+<li><strong>Gatitos en crecimiento:</strong> ecuación del NRC (2006): 100 × peso<sup>0,67</sup> × 6,7 × (e<sup>−0,189p</sup> − 0,66), donde p es el peso actual dividido entre el peso adulto.</li>
 <li><strong>Curvas de crecimiento:</strong> Hawthorne y colaboradores, <em>The Journal of Nutrition</em>, 2004 (173 cachorros de 12 razas pesados cada semana).</li>
 <li><strong>Agua:</strong> regla veterinaria de aproximadamente 1 ml de agua por cada kcal de energía diaria.</li>
 <li><strong>Premios:</strong> recomendación veterinaria habitual de que no superen el 10 % de las calorías diarias.</li>

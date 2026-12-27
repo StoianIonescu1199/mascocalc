@@ -78,6 +78,7 @@ document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',
 <li>Los cambios de comida, siempre poco a poco, durante una semana.</li>
 <li>Si deja de comer más de un día, consulta con el veterinario.</li>
 </ul>
+<p>Si tu gato tiene menos de un año, la opción "Gatito" es solo una aproximación: para un cálculo según lo que le queda por crecer, usa la <a href="/cuanta-comida-dar-gatito/">calculadora de comida para gatitos</a>.</p>
 <p>¿Quieres saber cuánto te cuesta al mes? Prueba la <a href="/cuanto-cuesta-mantener-gato/">calculadora de gastos de un gato</a>.</p>
 """,
     "faq": [
