@@ -28,6 +28,30 @@ const atom = (n, d) => cat(be(d.length + 8), Buffer.from(n, 'latin1'), d), data 
 const m4a = cat(atom('ftyp', Buffer.from('M4A ')), atom('mdat', Buffer.alloc(50)), atom('moov', atom('udta', atom('meta', cat(Buffer.alloc(4),
   atom('ilst', cat(atom('©nam', data('Título')), atom('©ART', data('Voz')), atom('trkn', data(Buffer.from([0, 0, 0, 5, 0, 9]))))))))));
 
+/* Imita el reproductor de YouTube: canciones de 3 s. */
+function fakeYouTube() {
+  window.YT = { Player: class {
+    constructor(el, o) {
+      Object.assign(this, { o, t: 0, on: false, id: o.videoId });
+      const f = document.createElement('iframe'); el.replaceWith(f);
+      setInterval(() => { if (this.on && (this.t += 0.1) >= 3) { this.on = false; this.say(0); } }, 100);
+      setTimeout(() => o.events.onReady({ target: this }), 50);
+      window.fake = this;
+    }
+    say(s) { this.o.events.onStateChange({ data: s }); }
+    cueVideoById(id) { this.id = id; this.t = 0; this.on = false; this.say(5); }
+    playVideo() { setTimeout(() => { this.on = true; this.say(1); }, 30); }
+    pauseVideo() { if (this.on) { this.on = false; this.say(2); } }
+    stopVideo() { this.on = false; }
+    seekTo(s) { this.t = s; }
+    getCurrentTime() { return this.t; }
+    getDuration() { return 3; }
+    getVideoData() { return { video_id: this.id }; }
+    setVolume() {} mute() {} unMute() {} setPlaybackRate() {}
+  } };
+  window.onYouTubeIframeAPIReady();
+}
+
 (async () => {
   const server = http.createServer((q, r) => {
     const p = path.join(ROOT, q.url.split('?')[0].replace(/\/$/, '/index.html'));
@@ -52,6 +76,9 @@ const m4a = cat(atom('ftyp', Buffer.from('M4A ')), atom('mdat', Buffer.alloc(50)
       const js = o => route.fulfill({ contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: cb ? `${cb}(${JSON.stringify(o)})` : JSON.stringify(o) });
       if (u.pathname.includes('/rss/')) return js({ feed: { entry: ['Éxito Uno', 'Éxito Dos'].map((n, i) => ({ 'im:name': { label: n }, 'im:artist': { label: 'Artista' }, 'im:image': [{ label: art }], id: { attributes: { 'im:id': `${u.pathname.includes('video') ? 9 : 1}${i}` } }, link: [{ attributes: { rel: 'alternate', href: 'https://music.apple.com/x' } }, { attributes: { rel: 'enclosure', href: 'https://audio-ssl.itunes.apple.com/p.wav' } }] })) } });
       if (u.hostname === 'itunes.apple.com') { const v = u.searchParams.get('entity') === 'musicVideo'; return js({ results: [{ kind: v ? 'music-video' : 'song', trackId: v ? 21 : 20, trackName: v ? 'Mar (Official Video)' : 'Mar', artistName: 'Ana', previewUrl: 'https://audio-ssl.itunes.apple.com/p.wav', artworkUrl100: art, trackViewUrl: 'https://music.apple.com/x' }] }); }
+      if (u.hostname === 'www.theaudiodb.com') { const n = u.searchParams.get('t'); return js({ track: /Uno|Mar/.test(n) ? [{ strTrack: n, strMusicVid: `https://www.youtube.com/watch?v=video_${n === 'Mar' ? 'mar' : 'uno'}_1` }] : null }); }
+      if (u.hostname === 'www.wikidata.org') return js({ query: { search: [] } });
+      if (u.pathname === '/iframe_api') return route.fulfill({ contentType: 'text/javascript', body: `(${fakeYouTube})()` });
       if (u.pathname.endsWith('/stream') || u.pathname.endsWith('.wav')) return route.fulfill({ contentType: 'audio/wav', body: wav(30) });
       if (u.hostname === 'api.audius.co') return js({ data: [{ id: 'abc', title: 'Libre', duration: 30, user: { name: 'Indie' }, artwork: null, permalink: '/i/l', is_streamable: true }, { id: 'no', title: 'De pago', is_stream_gated: true, user: {} }] });
       if (u.hostname === 'www.googleapis.com') return js({ items: [{ id: { videoId: 'vid1' }, snippet: { title: 'Ana &amp; Mar', channelTitle: 'Ana' } }] });
@@ -60,7 +87,7 @@ const m4a = cat(atom('ftyp', Buffer.from('M4A ')), atom('mdat', Buffer.alloc(50)
     });
     const webPlaying = () => page.waitForFunction(() => { const a = document.getElementById('audio-web'); return !a.paused && a.currentTime > 0.2 && document.getElementById('audio').paused; });
     await page.goto(url);
-    await page.waitForFunction(() => document.querySelectorAll('.shelf').length === 3);
+    await page.waitForFunction(() => document.querySelectorAll('.shelf').length === 8);
     await shot('descubrir');
     assert.equal(await page.locator('text=De pago').count(), 0);
     await page.click('.shelf button:has-text("Libre")');
@@ -69,17 +96,42 @@ const m4a = cat(atom('ftyp', Buffer.from('M4A ')), atom('mdat', Buffer.alloc(50)
     await page.fill('#search', 'ana mar');
     await page.click('.row:has-text("Mar") .like');
     await page.click('.row:has-text("Mar") .main');
-    await webPlaying();
+    const tubePlaying = id => page.waitForFunction(id => window.fake?.on && fake.id === id && document.body.classList.contains('playing') && document.getElementById('audio-web').paused, id);
+    await tubePlaying('video_mar_1');
     await shot('busqueda');
-    await page.click('#video');
-    await page.waitForSelector('dialog video');
-    assert.ok(await page.$eval('#audio-web', a => a.paused));
-    await page.click('text=Ver completos aquí');
-    await page.fill('#f-youtube', 'clave');
+    const box = await page.locator('#tube').boundingBox();
+    assert.ok(box.width >= 200 && box.height >= 200);
+    await page.click('#play');
+    assert.equal(await page.evaluate(() => fake.on), false);
+    // Éxito Dos no tiene vídeo: al elegirla se puede pegar el enlace; en la cola se salta
+    await page.fill('#search', '');
+    await page.click('.shelf button:has-text("Éxito Dos")');
+    await page.fill('#f-link', 'https://youtu.be/pegado_0001?si=x');
     await page.keyboard.press('Enter');
-    await page.waitForSelector('dialog iframe[src*="/embed/vid1"]');
-    await page.waitForSelector('dialog .item:has-text("Ana & Mar")');
-    await page.click('dialog >> text=Cerrar');
+    await tubePlaying('pegado_0001');
+    await page.click('.shelf button:has-text("Éxito Uno")');
+    await tubePlaying('video_uno_1');
+    await page.waitForFunction(() => fake.id === 'pegado_0001' && fake.on); // acaba y pasa sola a la siguiente
+    // YouTube se pausa al salir de la app y sigue al volver
+    const hide = h => page.evaluate(h => { Object.defineProperty(document, 'hidden', { value: h, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, h);
+    await page.evaluate(() => { fake.t = 0; });
+    await hide(true);
+    assert.equal(await page.evaluate(() => fake.on), false);
+    await hide(false);
+    await page.waitForFunction(() => fake.on);
+    // Vídeo bloqueado por su dueño
+    await page.evaluate(() => fake.o.events.onError({ data: 150 }));
+    await page.waitForFunction(() => !document.body.classList.contains('playing'));
+    await page.evaluate(() => { if (document.getElementById('dialog').open) document.getElementById('dialog').close(); });
+    await page.fill('#search', 'ana mar');
+    await page.click('.row:has-text("Mar") .main');
+    await tubePlaying('video_mar_1');
+    await page.setViewportSize({ width: 390, height: 780 });
+    await page.evaluate(() => { document.getElementById('expand').click(); });
+    await shot('movil-youtube');
+    await page.click('#collapse');
+    await shot('movil-flotante');
+    await page.setViewportSize({ width: 1200, height: 800 });
     await page.reload();
     await page.waitForSelector('text=Porque escuchas a Ana');
     assert.equal(await page.textContent('#title'), 'Mar');

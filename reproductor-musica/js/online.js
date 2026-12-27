@@ -1,7 +1,8 @@
 /* Música en línea desde fuentes públicas y legales, sin servidor propio:
    - Audius: canciones completas que publican sus artistas.
-   - Apple (iTunes): listas de éxitos, búsqueda y fragmentos oficiales de 30 s, también de videoclips.
-   - YouTube: videoclips completos en su reproductor oficial, con la clave de API de cada persona. */
+   - Apple (iTunes): listas de éxitos y búsqueda. Solo datos y carátulas.
+   - TheAudioDB y Wikidata: qué vídeo de YouTube corresponde a cada canción.
+   - YouTube: la canción completa, en su reproductor oficial (js/youtube.js). */
 {
   const APPLE = 'https://itunes.apple.com', AUDIUS = 'https://api.audius.co/v1';
   const region = (navigator.language || '').split('-').pop();
@@ -46,13 +47,13 @@
   const big = u => safe((u || '').replace(/\/\d+x\d+(bb)?\.(jpg|png)$/, '/400x400bb.$2'));
   const fromApple = r => ({
     ...base, id: `it:${r.trackId}`, title: String(r.trackName || ''), artist: String(r.artistName || ''), album: String(r.collectionName || ''),
-    dur: 30, preview: true, src: safe(r.previewUrl), art: big(r.artworkUrl100), link: safe(r.trackViewUrl), video: r.kind === 'music-video',
+    dur: (r.trackTimeMillis || 0) / 1000, art: big(r.artworkUrl100), link: safe(r.trackViewUrl), video: r.kind === 'music-video',
   });
   const fromFeed = video => e => {
     const links = [].concat(e.link || []).map(l => l.attributes);
     return {
       ...base, id: `it:${e.id.attributes['im:id']}`, title: String(e['im:name'].label), artist: String(e['im:artist'].label), album: String(e['im:collection']?.['im:name']?.label || ''),
-      dur: 30, preview: true, src: safe(links.find(l => l.rel === 'enclosure')?.href), art: big(e['im:image'].at(-1).label), link: safe(links.find(l => l.rel === 'alternate')?.href), video,
+      dur: 0, art: big(e['im:image'].at(-1).label), link: safe(links.find(l => l.rel === 'alternate')?.href), video,
     };
   };
   const fromAudius = r => ({
@@ -60,7 +61,30 @@
     src: `${AUDIUS}/tracks/${encodeURIComponent(r.id)}/stream?app_name=Surco`,
     art: safe(r.artwork?.['480x480']), link: safe(`https://audius.co${r.permalink || ''}`),
   });
-  const playable = t => t.src && t.title;
+  const playable = t => t.title;
+  const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  /* «Con Altura (feat. El Guincho)» → «Con Altura»; «ROSALÍA & J Balvin» → «ROSALÍA». */
+  const bare = s => s.replace(/\s*[([].*?[)\]]/g, '').replace(/\s+-\s+.*$/, '').replace(/\s+(feat|ft)\.? .*$/i, '').trim() || s;
+  const lead = s => s.split(/\s*(?:,|&|\bfeat\b\.?|\bft\b\.?| x | y | and )\s*/i)[0].trim() || s;
+  const VIDEO = /(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})(?![\w-])/;
+  const videoId = u => String(u || '').match(VIDEO)?.[1] || null;
+
+  async function audioDb(title, artist) {
+    if (!artist) return null;
+    const r = await json(`https://www.theaudiodb.com/api/v1/json/123/searchtrack.php?${new URLSearchParams({ s: artist, t: title })}`);
+    return videoId([].concat(r.track || []).find(x => videoId(x.strMusicVid) && norm(bare(x.strTrack || '')) === norm(title))?.strMusicVid);
+  }
+  async function wikidata(title, artist) {
+    if (!artist) return null;
+    const api = q => json(`https://www.wikidata.org/w/api.php?${new URLSearchParams({ format: 'json', origin: '*', ...q })}`);
+    const hits = (await api({ action: 'query', list: 'search', srlimit: 5, srsearch: `${title} ${artist} haswbstatement:P1651` })).query?.search || [];
+    if (!hits.length) return null;
+    const all = Object.values((await api({ action: 'wbgetentities', ids: hits.map(h => h.title).join('|'), props: 'claims|labels|descriptions', languages: 'es|en|mul' })).entities || {});
+    const values = o => Object.values(o || {}).map(v => norm(v.value));
+    const hit = all.find(e => values(e.labels).some(l => norm(bare(l)) === norm(title)) && values(e.descriptions).some(d => d.includes(norm(artist))));
+    const id = hit?.claims?.P1651?.[0]?.mainsnak?.datavalue?.value;
+    return /^[\w-]{11}$/.test(id) ? id : null;
+  }
   const feed = (name, video) => once(name, async () => [].concat((await ask(`${APPLE}/${country}/rss/${name}/limit=25/json`)).feed.entry || []).map(fromFeed(video)).filter(playable));
   const apple = (term, entity) => once(`${entity}|${term}`, async () =>
     (await ask(`${APPLE}/search?${new URLSearchParams({ term, media: entity === 'song' ? 'music' : 'musicVideo', entity, country, limit: 25 })}`)).results.map(fromApple).filter(playable));
@@ -68,10 +92,22 @@
     .filter(r => r.is_streamable !== false && !r.is_stream_gated && r.access?.stream !== false).slice(0, 25).map(fromAudius).filter(playable));
 
   globalThis.Online = {
-    country,
+    country, videoId,
+    /* Identificador de YouTube de una canción, o null si nadie lo conoce. Falla solo si no hay conexión. */
+    video: (t, key) => once(`v|${key}|${t.artist}|${t.title}`, async () => {
+      const title = bare(t.title), artist = lead(t.artist || '');
+      let answered = false;
+      for (const find of [audioDb, wikidata, key && (async () => (await Online.youtube(`${artist} ${title}`, key))[0]?.id)]) if (find) try {
+        const id = await find(title, artist);
+        answered = true;
+        if (id) return id;
+      } catch { /* se prueba la siguiente fuente */ }
+      if (!answered) throw new Error('Sin conexión');
+      return null;
+    }),
     topSongs: () => feed('topsongs', false),
     topVideos: () => feed('topmusicvideos', true),
-    trending: () => audius('trending?limit=25'),
+    trending: genre => audius(`trending?limit=25${genre ? `&genre=${encodeURIComponent(genre)}` : ''}`),
     songs: term => apple(term, 'song'),
     videos: term => apple(term, 'musicVideo'),
     full: term => audius(`search?query=${encodeURIComponent(term)}&limit=25`),

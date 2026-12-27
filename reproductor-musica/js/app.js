@@ -1,8 +1,8 @@
 /* Surco: interfaz y reproducción. */
 {
   const $ = id => document.getElementById(id);
-  const players = [$('audio'), $('audio-web')], view = $('view'), dialog = $('dialog');
-  /* Dos reproductores: el ecualizador solo puede tratar el audio local; el de otras webs va por el segundo. */
+  const tube = new YouTubePlayer($('tube')), players = [$('audio'), $('audio-web'), tube], view = $('view'), dialog = $('dialog');
+  /* Tres reproductores: archivos locales (con ecualizador), canciones de Audius y vídeos de YouTube. */
   let audio = players[0];
   const listen = (type, fn) => players.forEach(p => p.addEventListener(type, () => { if (p === audio) fn(); }));
   const ICONS = {
@@ -45,6 +45,7 @@
   const songs = n => plural(n, 'canción', 'canciones');
   const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const cmp = new Intl.Collator('es', { numeric: true, sensitivity: 'base' }).compare;
+  const isTube = t => !!t && t.id.startsWith('it:');
   const artistOf = t => t.artist || 'Artista desconocido';
   const albumOf = t => t.album || 'Sin álbum';
   const fill = (el, frac) => el.style.setProperty('--p', `${Math.min(100, Math.max(0, frac * 100))}%`);
@@ -106,6 +107,8 @@
   const thumb = (t, seed) => dress(h('span', { class: 'thumb' }), t, seed);
 
   /* ---------- Reproducción ---------- */
+  let resume = false; // hay un vídeo esperando a que vuelvas a la app
+  let autoplayed = false; // la canción actual ha empezado sola, no la has elegido
   let loadToken = 0, objectUrl = null, loadedId = null, counted = false, wantPlay = false;
   const demoCache = new Map();
   async function getFile(t) {
@@ -114,19 +117,40 @@
     return demoCache.get(t.id);
   }
 
-  async function load(play, at = 0) {
+  let skipped = 0;
+  /* Sin vídeo que reproducir: en la cola se salta; si la has elegido tú, se ofrecen alternativas. */
+  function missing(t, skip, why) {
+    if (skip && S.q.length > 1 && skipped++ < 8) { toast(`«${t.title}» no está disponible: paso a la siguiente`); go(1, true); }
+    else { skipped = 0; openMissing(t, why); }
+  }
+  async function load(play, at = 0, skip = false) {
     const t = current(), token = ++loadToken;
     wantPlay = play;
+    autoplayed = skip;
     showTrack();
     if (!t) { audio.pause(); audio.removeAttribute('src'); audio.load(); loadedId = null; save(); return; }
     let file = null;
-    if (t.online) file = t.src;
+    if (isTube(t)) {
+      audio.pause();
+      loadedId = null;
+      S.time = at;
+      save();
+      if (!play) return; // YouTube solo se carga cuando se va a reproducir
+      $('artist').textContent = `${artistOf(t)}: buscando…`;
+      try { file = await findVideo(t); } catch { if (token === loadToken) { showTrack(); toast('No se ha podido conectar. Comprueba tu conexión'); } return; }
+      if (token !== loadToken) return;
+      showTrack();
+      if (!file) return missing(t, skip);
+    } else if (t.online) file = t.src;
     else try { file = await getFile(t); } catch { /* se avisa abajo */ }
     if (token !== loadToken) return;
     if (!file) { audio.pause(); toast(`No se encuentra el archivo de «${t.title}»`); return; }
     const old = objectUrl;
-    const next = players[t.online ? 1 : 0];
-    if (next !== audio) { const prev = audio; audio = next; prev.pause(); prev.removeAttribute('src'); prev.load(); audio.muted = prev.muted; }
+    const next = players[isTube(t) ? 2 : t.online ? 1 : 0];
+    if (next !== audio) { const prev = audio; audio = next; prev.pause(); prev.removeAttribute('src'); prev.load(); audio.muted = prev.muted; audio.volume = S.volume; }
+    document.body.classList.toggle('tube', audio === tube);
+    if (audio === tube && play && small.matches) document.body.classList.add('open');
+    placeTube();
     objectUrl = t.online ? null : URL.createObjectURL(file);
     loadedId = t.id;
     counted = false;
@@ -138,7 +162,14 @@
     save();
     if (wantPlay) start();
   }
+  async function findVideo(t) {
+    if (t.yt) return t.yt;
+    const id = await Online.video(t, S.youtube);
+    if (id) { t.yt = id; saveTrack(t); }
+    return id;
+  }
   function start() {
+    if (audio === tube && document.hidden) { resume = true; return; }
     if (S.eq.on && audio === players[0]) wireEq();
     ctx?.resume();
     audio.play().catch(e => { if (e.name === 'NotAllowedError') toast('Pulsa reproducir para empezar'); });
@@ -176,7 +207,7 @@
     }
     if (p < 0) p = S.repeat === 'todo' ? S.q.length - 1 : 0;
     S.pos = p;
-    load(playing);
+    load(playing, 0, step > 0);
   }
   function toggleShuffle() {
     const id = S.q[S.pos];
@@ -199,11 +230,19 @@
     if (sleep === 'song') { setSleep(null); audio.currentTime = 0; return; }
     if (S.repeat === 'una') { audio.currentTime = 0; counted = false; start(); } else go(1, true);
   });
+  tube.addEventListener('blocked', () => { if (audio === tube) toast('Toca el vídeo para empezar'); });
   listen('error', () => {
     const t = current();
+    if (audio === tube && t) {
+      if (tube.code === 'red') return toast('No se ha podido conectar con YouTube');
+      t.yt = null;
+      loadedId = null;
+      return missing(t, skipped > 0 || autoplayed, 'YouTube no permite reproducir este vídeo fuera de su web.');
+    }
     if (audio.getAttribute('src') && t) toast(t.online ? `No se puede reproducir «${t.title}». Comprueba la conexión` : `Tu navegador no puede reproducir «${t.title}»`);
   });
   for (const e of ['play', 'pause', 'emptied']) listen(e, showPlaying);
+  tube.addEventListener('play', () => { skipped = 0; });
   let lastSave = 0;
   listen('timeupdate', () => {
     const t = current();
@@ -214,7 +253,31 @@
     if (typeof sleep === 'number' && Date.now() >= sleep) { audio.pause(); setSleep(null); toast('Temporizador: música en pausa'); }
     showTime();
   });
-  listen('loadedmetadata', () => { showTime(); position(); });
+  listen('loadedmetadata', () => {
+    const t = current();
+    if (t && loadedId === t.id && isFinite(audio.duration) && Math.abs(audio.duration - (t.dur || 0)) > 1) { t.dur = audio.duration; if (t.online) saveTrack(t); }
+    showTime(); position();
+  });
+  /* YouTube no permite sonar en segundo plano: se pausa al salir y sigue al volver. */
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { resume = audio === tube && !tube.paused; if (resume) tube.pause(); }
+    else if (resume) { resume = false; if (audio === tube) start(); }
+  });
+  /* El vídeo es un elemento fijo que se coloca sobre el tocadiscos, o flota si el panel está cerrado:
+     moverlo de sitio en la página reiniciaría la reproducción. */
+  const small = matchMedia('(max-width:639px)');
+  function placeTube() {
+    if (audio !== tube) return;
+    const box = $('tube'), floating = small.matches && !document.body.classList.contains('open');
+    box.classList.toggle('floating', floating);
+    if (floating) { box.style.cssText = ''; return; }
+    const r = $('deck').getBoundingClientRect(), hgt = Math.max(200, Math.min(r.height, r.width * 9 / 16));
+    box.style.cssText = `left:${r.left}px;top:${r.top + Math.max(0, (r.height - hgt) / 2)}px;width:${r.width}px;height:${hgt}px`;
+  }
+  new ResizeObserver(placeTube).observe($('deck'));
+  addEventListener('resize', placeTube);
+  $('now').addEventListener('scroll', placeTube);
+  $('now').addEventListener('transitionend', placeTube);
   listen('seeked', position);
   listen('ratechange', position);
   addEventListener('pagehide', save);
@@ -345,7 +408,10 @@
   $('repeat').onclick = cycleRepeat;
   $('fav').onclick = () => like(current());
   $('mute').onclick = mute;
-  $('video').onclick = () => { if (current()) openVideo(current()); };
+  $('video').onclick = () => {
+    if (audio === tube && loadedId) $('tube').requestFullscreen?.().catch(() => {});
+    else if (current()) openVideo(current());
+  };
   $('volume').oninput = e => setVolume(e.target.value / 100);
   $('seek').oninput = e => {
     seeking = true;
@@ -357,7 +423,7 @@
     const t = current(), f = e.target.value / 1000;
     if (t && loadedId !== t.id) load(false, f * t.dur); else seekTo(f * audio.duration);
   };
-  const sheet = on => { document.body.classList.toggle('open', on); (on ? $('collapse') : $('expand')).focus(); };
+  const sheet = on => { document.body.classList.toggle('open', on); placeTube(); (on ? $('collapse') : $('expand')).focus(); };
   $('expand').onclick = () => sheet(true);
   $('collapse').onclick = () => sheet(false);
 
@@ -393,7 +459,7 @@
   function row(t, i, o, list) {
     return h('div', { class: 'row', 'data-id': t.id, 'data-pos': o.queue ? String(i) : null },
       h('button', { class: 'main', onclick: () => o.queue ? (S.pos = i, load(true)) : playFrom(list.map(x => x.id), i) },
-        thumb(t), h('span', {}, h('b', {}, t.title), h('small', {}, [t.preview && 'Fragmento', artistOf(t), t.album].filter(Boolean).join(', '))), h('time', {}, fmt(t.dur))),
+        thumb(t), h('span', {}, h('b', {}, t.title), h('small', {}, [artistOf(t), t.album].filter(Boolean).join(', '))), h('time', {}, t.dur ? fmt(t.dur) : '')),
       o.move && iconBtn('up', `Subir ${t.title}`, () => o.move(i), { disabled: i === 0 }),
       o.remove && iconBtn('close', `Quitar ${t.title}`, () => o.remove(i)),
       !o.move && iconBtn('heart', `Favorita: ${t.title}`, () => like(t), { class: 'ic like', 'aria-pressed': String(!!t.fav) }),
@@ -449,10 +515,12 @@
     setTimeout(() => { if (box.isConnected) run(); }, wait);
     return box;
   }
-  const shelf = list => h('div', { class: 'shelf' }, list.map((t, i) => h('button', { class: t.video ? 'wide' : '', onclick: () => t.video ? openVideo(t) : playFrom(list.map(x => x.id), i) },
+  const shelf = list => h('div', { class: 'shelf' }, list.map((t, i) => h('button', { class: t.video ? 'wide' : '', onclick: () => playFrom(list.map(x => x.id), i) },
     thumb(t), h('b', {}, t.title), h('small', {}, artistOf(t)))));
   const plainRows = list => h('div', {}, list.slice(0, 12).map((t, i, l) => row(t, i, {}, l)));
-  const APPLE_NOTE = 'Fragmentos de 30 segundos, por cortesía de Apple';
+  const TUBE_NOTE = 'Con el vídeo de YouTube: puede tener anuncios y se pausa al apagar la pantalla';
+  const FREE_NOTE = 'Completa, sin anuncios y con la pantalla apagada. Publicada por sus artistas en Audius';
+  const GENRES = [['Latina', 'Latin'], ['Pop', 'Pop'], ['Rock', 'Rock'], ['Hip-hop y rap', 'Hip-Hop/Rap'], ['Electrónica', 'Electronic']];
   /* Artistas que más escuchas, para las sugerencias. */
   function favArtists() {
     const n = new Map();
@@ -461,50 +529,50 @@
   }
   const place = (() => { try { return new Intl.DisplayNames('es', { type: 'region' }).of(Online.country.toUpperCase()); } catch { return 'tu país'; } })();
 
+  const searchLink = t => `https://www.youtube.com/results?${new URLSearchParams({ search_query: `${t.artist} ${t.title}`.trim() })}`;
   async function openVideo(t) {
     audio.pause();
-    const term = `${t.artist} ${t.title}`.trim(), box = h('div', { class: 'video' }, h('p', {}, 'Buscando el videoclip…'));
-    const yt = h('a', { class: 'solid', href: `https://www.youtube.com/results?${new URLSearchParams({ search_query: `${term} videoclip oficial` })}`, target: '_blank', rel: 'noopener' }, 'Buscar en YouTube');
-    open(t.title, h('p', {}, artistOf(t)), box, h('div', { class: 'actions' },
-      h('button', { class: 'ghost', onclick: () => askKey(t) }, S.youtube ? 'Clave de YouTube' : 'Ver completos aquí'), yt, h('button', { class: 'ghost', onclick: close }, 'Cerrar')));
+    toast('Buscando el videoclip…');
+    let id;
+    try { id = await findVideo(t); } catch { return toast('No se ha podido conectar. Comprueba tu conexión'); }
+    $('toast').hidden = true;
+    if (!id) return openMissing(t);
+    open(t.title, h('p', {}, artistOf(t)),
+      h('div', { class: 'video' }, h('iframe', { title: 'Videoclip en YouTube', src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' })),
+      h('div', { class: 'actions' }, h('button', { class: 'ghost', onclick: () => openMissing(t, 'Pega el enlace del vídeo correcto.') }, 'No es este vídeo'), h('button', { class: 'solid', onclick: close }, 'Cerrar')));
     dialog.classList.add('big');
-    const put = (...k) => { if (box.isConnected) box.replaceChildren(...k); };
-    let problem = '';
-    if (S.youtube) try {
-      const found = await Online.youtube(`${term} videoclip oficial`, S.youtube);
-      if (found.length) {
-        const frame = h('iframe', { title: 'Videoclip en YouTube', allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' });
-        const show = id => { frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1`; };
-        show(found[0].id);
-        return put(frame, ...found.map(v => h('button', { class: 'item', onclick: () => show(v.id) }, v.title, h('small', {}, v.channel))));
-      }
-    } catch (e) {
-      problem = e.status === 403 ? 'YouTube ha rechazado la clave o has llegado a su límite diario. ' : e.status === 400 ? 'La clave de YouTube no es válida. ' : 'No se ha podido conectar con YouTube. ';
-    }
-    try {
-      const words = s => norm(s).replace(/[([].*?[)\]]/g, ' ').split(/[^a-z0-9ñ]+/).filter(w => w.length > 1);
-      const same = v => { const a = words(v.title), b = words(t.title), who = words(v.artist); return b.length && b.every(w => a.includes(w)) && words(t.artist).some(w => who.includes(w)); };
-      const v = t.video ? t : (await Online.videos(term)).find(same);
-      if (v) {
-        const el = h('video', { src: v.src, poster: v.art, controls: true, autoplay: true, playsinline: true });
-        put(el, h('p', {}, `${problem}Fragmento oficial de 30 segundos, por cortesía de Apple. `, v.link && h('a', { href: v.link, target: '_blank', rel: 'noopener' }, 'Abrir en Apple Music')));
-      } else put(h('p', {}, `${problem}No hay fragmento de este videoclip. Prueba a buscarlo en YouTube.`));
-    } catch { put(h('p', {}, `${problem}No se ha podido conectar. Comprueba tu conexión.`)); }
+  }
+  /* Vincula a mano una canción con su vídeo; se recuerda para la próxima vez. */
+  function openMissing(t, why = 'No sé qué vídeo de YouTube corresponde a esta canción.') {
+    const input = h('input', { type: 'text', id: 'f-link', inputmode: 'url', placeholder: 'https://youtu.be/…', autocomplete: 'off', required: true });
+    open(t.title, h('p', {}, why),
+      h('a', { class: 'item', href: searchLink(t), target: '_blank', rel: 'noopener' }, 'Buscarla en YouTube'),
+      h('form', { onsubmit: e => {
+        e.preventDefault();
+        const id = Online.videoId(input.value);
+        if (!id) return toast('Ese enlace no es de un vídeo de YouTube');
+        t.yt = id; saveTrack(t); save(); close();
+        if (!isTube(t)) return openVideo(t);
+        if (current()?.id === t.id) load(true); else playFrom([t.id], 0);
+      } }, h('label', {}, 'Pega aquí el enlace del vídeo', input),
+      h('div', { class: 'actions' }, h('button', { class: 'ghost', type: 'button', onclick: () => askKey(t) }, 'Encontrar más canciones'), h('button', { class: 'ghost', type: 'button', onclick: close }, 'Cancelar'), h('button', { class: 'solid' }, 'Reproducir'))));
   }
   function askKey(t) {
-    form('Videoclips completos', [['youtube', 'Clave de la API de YouTube', S.youtube]], key => {
-      S.youtube = key; save(); openVideo(t);
+    form('Encontrar más canciones', [['youtube', 'Clave de la API de YouTube', S.youtube]], key => {
+      S.youtube = key; save();
+      if (isTube(t)) { if (current()?.id === t.id) load(true); else playFrom([t.id], 0); } else openVideo(t);
     });
-    dialog.querySelector('h2').after(h('p', {}, 'YouTube pide una clave gratuita para buscar vídeos dentro de otras apps. Créala en Google Cloud activando «YouTube Data API v3» y limítala a la dirección de esta web. Se guarda solo en este navegador.'),
+    dialog.querySelector('h2').after(h('p', {}, 'Es opcional. Con una clave gratuita, la app busca directamente en YouTube y encuentra casi cualquier canción. Créala en Google Cloud activando «YouTube Data API v3». Se guarda solo en este dispositivo.'),
       h('p', {}, h('a', { href: 'https://console.cloud.google.com/apis/library/youtube.googleapis.com', target: '_blank', rel: 'noopener' }, 'Abrir Google Cloud')));
   }
 
   const VIEWS = {
     descubrir() {
-      return [...favArtists().map(a => section(`Porque escuchas a ${a}`, APPLE_NOTE, () => Online.songs(a), shelf)),
-        section(`Éxitos en ${place}`, APPLE_NOTE, Online.topSongs, shelf),
-        section('Videoclips del momento', APPLE_NOTE, Online.topVideos, shelf),
-        section('Completas y gratis', 'Lo más escuchado en Audius, publicado por sus artistas', Online.trending, shelf)];
+      return [section('Música libre', FREE_NOTE, () => Online.trending(), shelf),
+        ...favArtists().map(a => section(`Porque escuchas a ${a}`, TUBE_NOTE, () => Online.songs(a), shelf)),
+        section(`Éxitos en ${place}`, TUBE_NOTE, Online.topSongs, shelf),
+        section('Videoclips del momento', TUBE_NOTE, Online.topVideos, shelf),
+        ...GENRES.map(([name, genre]) => section(`${name} libre`, 'Sin anuncios y con la pantalla apagada', () => Online.trending(genre), shelf))];
     },
     canciones(shown) {
       if (!tracks.size) return [empty('Tu biblioteca está vacía', 'Añade archivos MP3, M4A, FLAC, OGG u otros. Se quedan en este dispositivo.', 'Añadir música', openAdd)];
@@ -594,9 +662,9 @@
       const list = sorted([...tracks.values()].filter(matches));
       const q = V.search.trim();
       out = [list.length > 0 && heading('En tu biblioteca', total(list)), list.length > 0 && rows(list, {}, shown),
-        section('Canciones', APPLE_NOTE, () => Online.songs(q), plainRows, 600),
-        section('Videoclips', APPLE_NOTE, () => Online.videos(q), shelf, 600),
-        section('Completas y gratis', 'De artistas que publican en Audius', () => Online.full(q), plainRows, 600)];
+        section('Canciones', TUBE_NOTE, () => Online.songs(q), plainRows, 600),
+        section('Música libre', FREE_NOTE, () => Online.full(q), plainRows, 600),
+        section('Videoclips', TUBE_NOTE, () => Online.videos(q), shelf, 600)];
     } else out = VIEWS[V.tab](shown);
     view.replaceChildren(...out.filter(Boolean));
     view.scrollTop = keep ? top : 0;
@@ -629,14 +697,15 @@
   function openTrack(t) {
     const own = tracks.has(t.id);
     open(t.title,
-      item('Ver el videoclip', () => openVideo(t)),
+      !isTube(t) && item('Ver el videoclip', () => openVideo(t)),
+      item(t.yt ? 'Cambiar el vídeo' : 'Elegir el vídeo', () => openMissing(t, 'Pega el enlace del vídeo que quieras usar para esta canción.')),
       item('Reproducir a continuación', () => enqueue([t.id], true)),
       item('Añadir a la cola', () => enqueue([t.id])),
       item('Añadir a una lista', () => pickList(t)),
       own && item('Ver el álbum', () => jump('albumes', albumKey(t))),
       own && item('Ver el artista', () => jump('artistas', artistOf(t))),
       !own && item('Guardar en mi biblioteca', () => { keep(t); toast('Guardada en tu biblioteca'); }),
-      t.link && h('a', { class: 'item', href: t.link, target: '_blank', rel: 'noopener' }, t.preview ? 'Abrir en Apple Music' : 'Abrir en Audius'),
+      t.link && h('a', { class: 'item', href: t.link, target: '_blank', rel: 'noopener' }, isTube(t) ? 'Abrir en Apple Music' : 'Abrir en Audius'),
       own && !t.demo && item('Editar datos', () => editTrack(t)),
       own && item(t.demo ? 'Quitar canciones de ejemplo' : 'Borrar de la biblioteca', () => t.demo ? removeDemos() : removeTrack(t)),
       actions());

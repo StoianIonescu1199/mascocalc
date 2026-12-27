@@ -1,6 +1,6 @@
 /* Guarda la app para usarla sin conexión: responde desde la caché y la actualiza por detrás. */
-const CACHE = 'surco-1';
-const SHELL = ['./', 'style.css', 'js/tags.js', 'js/demo.js', 'js/db.js', 'js/online.js', 'js/app.js', 'fonts/familjen-grotesk.woff2', 'icon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
+const CACHE = 'surco-2';
+const SHELL = ['./', 'style.css', 'js/tags.js', 'js/demo.js', 'js/db.js', 'js/online.js', 'js/youtube.js', 'js/app.js', 'fonts/familjen-grotesk.woff2', 'icon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(ks => Promise.all(ks.filter(k => k.startsWith('surco-') && k !== CACHE).map(k => caches.delete(k))))

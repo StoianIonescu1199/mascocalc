@@ -14,13 +14,16 @@ Reproductor de música libre que funciona en el navegador, en móvil y en ordena
 
 ## Música en línea
 
-| Fuente | Qué ofrece | Clave |
+| Fuente | Qué aporta | Clave |
 | --- | --- | --- |
+| [YouTube](https://developers.google.com/youtube/iframe_api_reference) | Canciones completas con su vídeo, en el reproductor oficial | No |
 | [Audius](https://audius.org) | Canciones completas que publican sus artistas | No |
-| [Apple](https://performance-partners.apple.com/search-api) | Listas de éxitos, búsqueda y fragmentos de 30 segundos de canciones y videoclips | No |
-| [YouTube](https://developers.google.com/youtube/v3) | Videoclips completos en su reproductor oficial | Sí, gratuita |
+| [Apple](https://performance-partners.apple.com/search-api) | Listas de éxitos, búsqueda y carátulas | No |
+| [TheAudioDB](https://www.theaudiodb.com) y [Wikidata](https://www.wikidata.org) | Qué vídeo corresponde a cada canción | No |
 
-Sin clave de YouTube, la app muestra el fragmento de Apple y un enlace a la búsqueda en YouTube. La clave se guarda en el navegador de cada persona: no la escribas en el código, y limítala en Google Cloud a la dirección de tu web. YouTube limita las búsquedas diarias, y Apple rechaza a veces peticiones si llegan muchas seguidas: la app reintenta sola y, si no, ofrece un botón.
+Si una canción no tiene vídeo conocido, puedes pegar su enlace una vez y la app lo recuerda. Con una clave gratuita de YouTube Data API v3, opcional, también busca directamente en YouTube. La clave se guarda en el navegador: no la escribas en el código.
+
+YouTube exige que el vídeo se vea y no permite que suene en segundo plano, así que se pausa al salir de la app o apagar la pantalla. Puede mostrar anuncios. Tus archivos y las canciones de Audius no tienen ese límite.
 
 Las búsquedas, y los nombres de los artistas que más escuchas para las sugerencias, se envían a esos servicios. Tus archivos no salen del dispositivo. La app no descarga ni extrae audio de YouTube.
 
@@ -53,7 +56,8 @@ Espacio: reproducir o pausar. Flechas: 10 segundos. `N`/`P`: siguiente y anterio
 | `js/app.js` | Interfaz, cola y reproducción |
 | `js/tags.js` | Lectura de etiquetas y carátulas |
 | `js/db.js` | Biblioteca en IndexedDB |
-| `js/online.js` | Audius, Apple y YouTube |
+| `js/online.js` | Búsqueda, sugerencias y vídeo de cada canción |
+| `js/youtube.js` | Reproductor de YouTube |
 | `js/demo.js` | Canciones de ejemplo, sintetizadas por la app |
 | `sw.js` | Uso sin conexión. Si añades archivos, inclúyelos en `SHELL` y sube la versión de `CACHE` |
 
