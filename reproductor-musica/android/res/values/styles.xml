@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="pink">#ffb0c4</color>
+  <color name="wine">#3d0714</color>
+  <style name="App" parent="@android:style/Theme.DeviceDefault.DayNight">
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:windowActionBar">false</item>
+    <item name="android:windowBackground">@color/pink</item>
+    <item name="android:statusBarColor">@color/wine</item>
+    <item name="android:navigationBarColor">@color/wine</item>
+  </style>
+</resources>

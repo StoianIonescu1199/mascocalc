@@ -259,7 +259,7 @@
     dress($('label'), t);
     $('miniart').className = 'thumb';
     dress($('miniart'), t);
-    showTime(); showMarks();
+    showTime(); showMarks(); tellNative();
     if ('mediaSession' in navigator && window.MediaMetadata) {
       navigator.mediaSession.metadata = t ? new MediaMetadata({
         title: t.title, artist: artistOf(t), album: t.album || '',
@@ -285,6 +285,7 @@
     const on = !audio.paused;
     document.body.classList.toggle('playing', on);
     document.querySelectorAll('.toggle').forEach(b => { setIcon(b, on ? 'pause' : 'play'); b.setAttribute('aria-label', on ? 'Pausar' : 'Reproducir'); });
+    tellNative();
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = on ? 'playing' : 'paused';
   }
   function showModes() {
@@ -808,6 +809,19 @@
     importFiles(files);
   });
 
+  /* ---------- App Android ----------
+     El envoltorio (carpeta android/) llama a estas órdenes y recibe qué suena. */
+  const tellNative = () => window.SurcoAndroid?.state(current()?.title || 'Surco', current() ? artistOf(current()) : '', !audio.paused);
+  window.surcoNative = {
+    play: () => { if (audio.paused) toggle(); }, pause: () => audio.pause(), next: () => go(1), prev: () => go(-1),
+    back() {
+      if (dialog.open) { close(); return true; }
+      if (document.body.classList.contains('open')) { sheet(false); return true; }
+      if (V.search || V.sub != null) { V.search = $('search').value = ''; V.sub = null; render(); return true; }
+      return false;
+    },
+  };
+
   /* ---------- Teclado ---------- */
   addEventListener('keydown', e => {
     if (dialog.open || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,select,textarea')) return;
@@ -840,6 +854,6 @@
     showModes(); route(); showTrack(); showPlaying();
     // Carga la canción sin reproducir, para que el primer toque suene al instante.
     if (current()) load(false, S.time);
-    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+    if (!window.SurcoAndroid && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
   })();
 }

@@ -169,6 +169,13 @@ const m4a = cat(atom('ftyp', Buffer.from('M4A ')), atom('mdat', Buffer.alloc(50)
     await playing();
     assert.ok(await time() > 0);
 
+    // Puente con Android
+    await page.evaluate(() => { window.SurcoAndroid = { state: (...a) => { window.said = a; } }; surcoNative.pause(); });
+    await page.waitForFunction(() => window.said?.[0] === 'Uno' && window.said[2] === false);
+    await page.evaluate(() => surcoNative.play());
+    await page.waitForFunction(() => window.said[2] === true);
+    assert.equal(await page.evaluate(() => surcoNative.back()), false);
+
     // Móvil
     await page.setViewportSize({ width: 390, height: 780 });
     await shot('movil');

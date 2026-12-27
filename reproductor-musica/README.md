@@ -32,6 +32,10 @@ python3 -m http.server 8000
 
 Abre <http://localhost:8000>. Para publicarlo, sube la carpeta tal cual a cualquier hosting estático con HTTPS (necesario para instalarla y usarla sin conexión).
 
+### App Android
+
+`android/` contiene un envoltorio nativo mínimo que lleva la app dentro, con música en segundo plano y controles en la notificación. Se compila con `android/build.sh` (las instrucciones están al principio del archivo). Requiere Android 10 o posterior y Android System WebView actualizado.
+
 ## Atajos de teclado
 
 Espacio: reproducir o pausar. Flechas: 10 segundos. `N`/`P`: siguiente y anterior. `S`: aleatorio. `R`: repetir. `F`: favorita. `M`: silenciar. `+`/`-`: volumen. `/`: buscar.
