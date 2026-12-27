@@ -89,8 +89,8 @@ function calc(){
   t+='<tr><td>Peso adulto usado</td><td>'+f1(ad)+' kg'+(man?'':' (media)')+'</td></tr>';
   $('r-tabla').innerHTML=t;
   let m='';
-  if(meses&&meses<2) m='Con menos de 2 meses un gatito aún depende de la leche de su madre. Si lo has encontrado o está sin madre, necesita leche maternizada para gatitos (nunca leche de vaca) y una visita al veterinario cuanto antes.';
-  else if(meses>=12||p>=0.98) m='Ya está cerca de su peso adulto: calcula su ración con la calculadora de comida para gatos adultos y pregunta a tu veterinario cuándo pasar al pienso de adulto.';
+  if(meses>=12||p>=0.98) m='Ya está cerca de su peso adulto: calcula su ración con la calculadora de comida para gatos adultos y pregunta a tu veterinario cuándo pasar al pienso de adulto.';
+  else if(meses&&meses<2) m='Con menos de 2 meses un gatito aún depende de la leche de su madre. Si lo has encontrado o está sin madre, necesita leche maternizada para gatitos (nunca leche de vaca) y una visita al veterinario cuanto antes.';
   else m='Vuelve a pesarlo y a calcular la ración cada 2-4 semanas: a medida que crece cambia lo que necesita. Si lo esterilizas, sus necesidades bajan: consulta con tu veterinario cómo ajustar la ración.';
   tip.textContent='💡 '+m;
 }
