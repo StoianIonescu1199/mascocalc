@@ -8,13 +8,13 @@
 - [ ] Coste del primer año de un cachorro
 - [ ] Calendario de vacunas del cachorro (orientativo, remitir al veterinario)
 - [x] Calorías de premios y snacks (cuántos premios al día)
-- [ ] Cuánta arena de gato al mes
-- [ ] Tamaño de transportín / cama según medidas del perro
+- [ ] Cuánta arena de gato al mes — los litros para llenar el arenero ya están en cuantos-areneros-necesita-gato; el consumo mensual solo si hay datos fiables por tipo de arena
+- [x] Tamaño de transportín según medidas del perro o gato (fórmula IATA)
 - [ ] Edad de conejo en años humanos
 - [x] Peso ideal del gato (condición corporal)
 - [ ] Cuántos paseos / ejercicio necesita un perro según raza y edad
 - [ ] Calorías de comida casera / BARF para perros (ración en gramos de carne, verdura…) — solo con fuentes veterinarias fiables
-- [ ] Cuántas cajas de arena necesito (regla n.º de gatos + 1) y dónde ponerlas
+- [x] Cuántas cajas de arena necesito (regla n.º de gatos + 1) y dónde ponerlas (con tamaño mínimo y litros de arena)
 - [ ] Calendario de crecimiento del cachorro: tabla de pesos esperados semana a semana (a partir de la curva de peso-adulto-cachorro)
 - [x] Cuánta comida dar a un cachorro según edad y peso adulto estimado (enlazar con peso-adulto-cachorro)
 - [x] Peso ideal del gato por raza (como el selector de razas de peso-ideal-perro)
@@ -22,3 +22,5 @@
 - [ ] Cuándo cambiar de pienso de cachorro a adulto (según tamaño de raza) — valorar si basta con una sección en cuanto-pienso-dar-cachorro
 - [ ] Calendario de desparasitación del gatito/cachorro (orientativo, sin productos ni dosis, remitir al veterinario) — valorar si aporta algo propio
 - [ ] Cuánto engorda un gatito por semana: tabla de peso esperado por edad (solo si hay fuente veterinaria fiable de curvas de crecimiento felino)
+- [ ] Tamaño de cama para perro (solo si hay una referencia fiable; no reutilizar la fórmula IATA sin fuente)
+- [ ] Viajar con mascota: checklist/fechas de requisitos para viajar en la UE (pasaporte, microchip, rabia) — solo con fuentes oficiales y sin dar pautas médicas
